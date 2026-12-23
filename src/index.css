@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+@theme {
+  --color-linen: #f8eee8;
+  --color-linen-deep: #f0e2d7;
+  --color-linen-card: #fffaf6;
+  --color-ink: #17120f;
+  --color-ink-soft: #4e423b;
+  --color-ink-muted: #7f6f65;
+  --color-orange: #ff5400;
+  --color-orange-dark: #e24900;
+  --color-orange-soft: #ffdfd0;
+
+  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #f8eee8;
+    color: #17120f;
+    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f8eee8;
+    color: #17120f;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: #ff5400;
+    color: #f8eee8;
+  }
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.font-display {
+  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.font-serif-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+.font-mono-meta {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.paper-grain {
+  display: none;
+}
+
+.sticker-pill {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.sticker-pill:hover {
+  transform: scale(1.06) rotate(0deg) !important;
+}
+
+.pill-bounce {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
+}
+.pill-bounce:hover {
+  transform: translateY(-2px) scale(1.02);
+}
+.pill-bounce::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: translateY(104%);
+  border-radius: inherit;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.pill-bounce:hover::before {
+  transform: translateY(0);
+}
+.pill-orange-bg::before {
+  background-color: #17120f;
+}
+.pill-ink-bg::before {
+  background-color: #ff5400;
+}
+
+.curtain-alt {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: scale(1.06);
+}
+.group:hover .curtain-alt {
+  clip-path: inset(0 0 0 0);
+  transform: scale(1);
+}
+
+@keyframes two26Marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: two26Marquee 30s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-body[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+.faq-body > div {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
