@@ -1,127 +1,70 @@
 import { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
 import { BRAND_INFO } from "../data/farmData";
+import { gsap, reducedMotion } from "../lib/motion";
 
 interface PreloaderProps {
   onComplete: () => void;
 }
 
 /**
- * Aquatic preloader: a wave fills a glass orb while the wordmark
- * assembles, then the whole sheet peels away with a tide sweep.
+ * Tide preloader: a counter fills while a wave rises, then the sheet
+ * drains upward to reveal the page.
  */
 export function Preloader({ onComplete }: PreloaderProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const orbRef = useRef<HTMLDivElement>(null);
-  const waveRef = useRef<HTMLDivElement>(null);
-  const textRef = useRef<HTMLDivElement>(null);
-  const barRef = useRef<HTMLDivElement>(null);
-  const [hidden, setHidden] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const waveRef = useRef<SVGGElement>(null);
+  const numRef = useRef<HTMLSpanElement>(null);
+  const [gone, setGone] = useState(() => reducedMotion());
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setHidden(true);
+    if (reducedMotion()) {
       onComplete();
       return;
     }
-
+    const count = { v: 0 };
     const ctx = gsap.context(() => {
       const tl = gsap.timeline({
         onComplete: () => {
-          setHidden(true);
+          setGone(true);
           onComplete();
         },
       });
-
-      tl.fromTo(
-        textRef.current,
-        { y: 28, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" }
-      )
-        .fromTo(
-          orbRef.current,
-          { scale: 0.6, opacity: 0, rotate: -12 },
-          { scale: 1, opacity: 1, rotate: 0, duration: 0.7, ease: "back.out(1.6)" },
-          "-=0.25"
-        )
-        .fromTo(
-          waveRef.current,
-          { yPercent: 100 },
-          { yPercent: 0, duration: 0.9, ease: "power2.inOut" },
-          "-=0.45"
-        )
-        .fromTo(
-          barRef.current,
-          { scaleX: 0 },
-          { scaleX: 1, duration: 0.7, ease: "power2.inOut" },
-          "-=0.7"
-        )
-        .to(textRef.current, { y: -14, opacity: 0, duration: 0.3, ease: "power2.in" }, "+=0.15")
-        .to(
-          containerRef.current,
-          {
-            clipPath: "inset(0 0 100% 0)",
-            duration: 0.8,
-            ease: "power4.inOut",
-          },
-          "-=0.05"
-        );
-    }, containerRef);
-
+      tl.to(count, {
+        v: 100,
+        duration: 1.7,
+        ease: "power2.inOut",
+        onUpdate: () => {
+          if (numRef.current) numRef.current.textContent = String(Math.round(count.v)).padStart(3, "0");
+        },
+      })
+        .fromTo(waveRef.current, { yPercent: 100 }, { yPercent: -4, duration: 1, ease: "power2.inOut" }, "-=0.3")
+        .to(wrapRef.current, { yPercent: -100, duration: 1.1, ease: "expo.inOut", delay: 0.1 });
+    }, wrapRef);
     return () => ctx.revert();
   }, [onComplete]);
 
-  if (hidden) return null;
+  if (gone) return null;
 
   return (
-    <div
-      ref={containerRef}
-      style={{ clipPath: "inset(0 0 0% 0)" }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-abyss text-foam"
-      aria-hidden="true"
-    >
-      <div ref={textRef} className="flex flex-col items-center gap-5 px-6 text-center">
-        <span className="font-mono-meta text-[11px] tracking-[0.32em] uppercase text-aqua/70">
-          {BRAND_INFO.shortLocation}
-        </span>
-
-        {/* Glass orb with rising water + wave */}
-        <div
-          ref={orbRef}
-          className="relative h-28 w-28 overflow-hidden rounded-full border-2 border-aqua/40 shadow-aqua"
-          style={{ background: "rgba(8,38,49,0.6)" }}
-        >
-          <div
-            ref={waveRef}
-            className="absolute inset-x-0 bottom-0 h-1/2"
-            style={{
-              background: "linear-gradient(180deg, rgba(43,232,218,0.55), #12b5ac)",
-            }}
-          >
-            <div
-              className="absolute -top-3 left-0 h-6 w-[200%] rounded-[50%] bg-aqua/40"
-              style={{ animation: "floaty 3s ease-in-out infinite" }}
-            />
-          </div>
-          {/* fish glyph */}
-          <svg viewBox="0 0 180 100" className="absolute inset-0 h-full w-full p-5" fill="none">
-            <path d="M24 52C46 26 92 22 122 50C92 78 46 78 24 52Z" fill="#eaf7f5" />
-            <path d="M122 50L156 30C148 46 149 56 160 72L122 50Z" fill="#eaf7f5" />
-            <circle cx="48" cy="47" r="3.5" fill="#04141b" />
-          </svg>
+    <div ref={wrapRef} aria-hidden="true" className="fixed inset-0 z-[100] overflow-hidden bg-abyss text-foam">
+      <svg className="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <g ref={waveRef}>
+          <path
+            d="M0 8 Q 25 0 50 8 T 100 8 V 120 H 0 Z"
+            fill="#2fd8cc"
+            opacity="0.35"
+            transform="translate(0 -6)"
+          />
+          <path d="M0 8 Q 25 0 50 8 T 100 8 V 120 H 0 Z" fill="#0f6e73" />
+        </g>
+      </svg>
+      <div className="relative z-10 flex h-full flex-col items-center justify-center gap-6 px-6 text-center">
+        <span className="eyebrow text-mint/80">{BRAND_INFO.shortLocation}</span>
+        <div className="font-display text-5xl font-extrabold tracking-[-0.05em] sm:text-7xl">
+          Midhula <span className="font-serif italic font-normal text-aqua">Farm Hut</span>
         </div>
-
-        <div className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.04em]">
-          Midhula{" "}
-          <span className="font-serif-editorial italic font-normal text-aqua text-glow">
-            Farm Hut
-          </span>
-        </div>
-        <div className="mt-3 h-[3px] w-52 overflow-hidden rounded-full bg-foam/15">
-          <div ref={barRef} className="h-full w-full origin-left bg-aqua" />
-        </div>
-        <span className="font-mono-meta text-[10px] tracking-[0.2em] uppercase text-mist/70">
-          Filling the tank…
+        <span ref={numRef} className="font-mono text-sm tracking-[0.3em] text-mint">
+          000
         </span>
       </div>
     </div>

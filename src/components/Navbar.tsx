@@ -20,34 +20,27 @@ const NAV_LINKS = [
 export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [active, setActive] = useState<string>("");
+  const [active, setActive] = useState("");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 36);
+    const onScroll = () => setScrolled(window.scrollY > 40);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
-    const ids = NAV_LINKS.map((l) => l.href.slice(1));
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => !!el);
-    if (!sections.length) return;
+    const sections = NAV_LINKS.map((l) => document.getElementById(l.href.slice(1))).filter(
+      (el): el is HTMLElement => !!el
+    );
     const obs = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setActive(e.target.id);
-        });
-      },
-      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: "-45% 0px -50% 0px" }
     );
     sections.forEach((s) => obs.observe(s));
     return () => obs.disconnect();
   }, []);
 
-  // lock scroll when mobile menu open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
@@ -57,21 +50,15 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? "py-3" : "py-5"
-        }`}
-      >
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${scrolled ? "py-3" : "py-5"}`}>
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8">
           <nav
-            className={`flex items-center justify-between rounded-full px-4 py-2 sm:px-5 transition-all duration-300 ${
-              scrolled
-                ? "glass shadow-glass"
-                : "border border-white/10 bg-white/[0.04] backdrop-blur-md"
+            className={`flex items-center justify-between rounded-full px-4 py-2 transition-all duration-500 sm:px-5 ${
+              scrolled ? "glass shadow-deep" : "bg-transparent"
             }`}
           >
-            <a href="#top" className="group flex items-center gap-2.5">
-              <span className="relative inline-flex h-8 w-8 items-center justify-center rounded-full bg-aqua/15 ring-1 ring-aqua/40">
+            <a href="#top" className="flex items-center gap-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-aqua/15 ring-1 ring-aqua/40">
                 <span className="h-2 w-2 rounded-full bg-aqua shadow-aqua" />
               </span>
               <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-foam">
@@ -79,17 +66,15 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
               </span>
             </a>
 
-            <div className="hidden lg:flex items-center gap-1">
+            <div className="hidden items-center gap-1 lg:flex">
               {NAV_LINKS.map((link) => {
                 const isActive = active === link.href.slice(1);
                 return (
                   <a
                     key={link.href}
                     href={link.href}
-                    className={`relative px-3.5 py-1.5 rounded-full text-[13.5px] font-semibold transition-colors ${
-                      isActive
-                        ? "text-aqua"
-                        : "text-mist hover:text-foam"
+                    className={`relative rounded-full px-3.5 py-1.5 text-[13.5px] font-semibold transition-colors ${
+                      isActive ? "text-aqua" : "text-mist hover:text-foam"
                     }`}
                   >
                     {link.label}
@@ -107,13 +92,13 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
               <button
                 type="button"
                 onClick={onOpenBag}
-                className="inline-flex items-center gap-1.5 rounded-full border border-aqua/30 bg-aqua/10 px-3.5 py-1.5 text-[12.5px] font-bold text-foam hover:bg-aqua/20 transition-colors cursor-pointer"
-                aria-label="Open Enquiry List"
+                aria-label="Open enquiry list"
+                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-aqua/30 bg-aqua/10 px-3.5 py-1.5 text-[12.5px] font-bold text-foam transition-colors hover:bg-aqua/20"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">List</span>
                 <span
-                  className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-mono-meta font-semibold ${
+                  className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 font-mono text-[10px] font-semibold ${
                     bagCount > 0 ? "bg-aqua text-abyss" : "bg-white/10 text-mist"
                   }`}
                 >
@@ -126,17 +111,17 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
                   href={BRAND_INFO.defaultWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center rounded-full bg-aqua px-5 py-2 text-[13px] font-bold text-abyss hover:bg-aqua-bright transition-colors shadow-aqua"
+                  className="hidden rounded-full bg-aqua px-5 py-2 text-[13px] font-bold text-abyss shadow-aqua transition-colors hover:bg-mint sm:inline-flex"
                 >
-                  Say hi!
+                  Say hi
                 </a>
               </Magnetic>
 
               <button
                 type="button"
                 onClick={() => setMenuOpen(true)}
-                className="lg:hidden inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 text-foam cursor-pointer"
                 aria-label="Open menu"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 text-foam lg:hidden"
               >
                 <Menu className="h-4 w-4" />
               </button>
@@ -145,50 +130,46 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
         </div>
       </header>
 
-      {/* Mobile overlay */}
       <div
-        className={`fixed inset-0 z-[80] bg-abyss/95 backdrop-blur-xl text-foam transition-all duration-500 ${
-          menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+        className={`fixed inset-0 z-[80] bg-abyss/97 backdrop-blur-xl transition-opacity duration-500 ${
+          menuOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"
         }`}
       >
         <div className="flex items-center justify-between px-6 py-6">
-          <span className="font-display text-2xl font-extrabold tracking-[-0.03em]">
+          <span className="font-display text-2xl font-extrabold tracking-[-0.03em] text-foam">
             midhula<span className="text-aqua">.</span>
           </span>
           <button
             type="button"
             onClick={() => setMenuOpen(false)}
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-aqua text-abyss cursor-pointer"
             aria-label="Close menu"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-aqua text-abyss"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex flex-col gap-1 px-6 pt-8">
+        <div className="flex flex-col px-6 pt-8">
           {NAV_LINKS.map((link, idx) => (
             <a
               key={link.href}
               href={link.href}
               onClick={() => setMenuOpen(false)}
-              className="flex items-baseline justify-between py-4 border-b border-white/10"
+              className="flex items-baseline justify-between border-b border-white/10 py-4 text-foam"
+              style={{ transform: menuOpen ? "none" : "translateY(20px)", opacity: menuOpen ? 1 : 0, transition: `all .6s cubic-bezier(.22,1,.36,1) ${idx * 60}ms` }}
             >
-              <span className="font-display text-4xl font-extrabold tracking-[-0.04em]">
-                {link.label}
-              </span>
-              <span className="font-mono-meta text-xs text-aqua opacity-80">
-                0{idx + 1}
-              </span>
+              <span className="font-display text-4xl font-extrabold tracking-[-0.04em]">{link.label}</span>
+              <span className="font-mono text-xs text-aqua">0{idx + 1}</span>
             </a>
           ))}
         </div>
-        <div className="absolute bottom-8 left-6 right-6">
+        <div className="absolute inset-x-6 bottom-8">
           <a
             href={BRAND_INFO.defaultWhatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="flex items-center justify-center rounded-full bg-aqua py-4 text-sm font-bold text-abyss"
           >
-            Say hi on WhatsApp · {BRAND_INFO.primaryPhoneDisplay}
+            WhatsApp · {BRAND_INFO.primaryPhoneDisplay}
           </a>
         </div>
       </div>

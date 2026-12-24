@@ -1,24 +1,46 @@
+import { useEffect, useRef } from "react";
 import { MARQUEE_ITEMS } from "../data/farmData";
+import { ScrollTrigger, gsap, reducedMotion } from "../lib/motion";
 
+/** Infinite marquee that leans into scroll velocity (skew). */
 export function MarqueeStrip() {
+  const skewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const el = skewRef.current;
+    if (!el || reducedMotion()) return;
+    const setSkew = gsap.quickTo(el, "skewX", { duration: 0.5, ease: "power3.out" });
+    let timer = 0;
+    const st = ScrollTrigger.create({
+      onUpdate: (self) => {
+        const v = Math.max(-10, Math.min(10, self.getVelocity() / -320));
+        setSkew(v);
+        window.clearTimeout(timer);
+        timer = window.setTimeout(() => setSkew(0), 140);
+      },
+    });
+    return () => {
+      st.kill();
+      window.clearTimeout(timer);
+    };
+  }, []);
+
   const row = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+
   return (
-    <div
-      id="marquee"
-      className="relative overflow-hidden border-y border-white/10 bg-tide/60 py-5 backdrop-blur-sm"
-    >
-      <div className="marquee-track gap-10 pr-10">
-        {row.map((item, i) => (
-          <span key={i} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
-            <span className="font-display text-2xl font-extrabold tracking-[-0.03em] text-foam/90 sm:text-3xl">
-              {item}
+    <section id="marquee" className="relative overflow-hidden border-y border-white/[0.06] bg-deep/70 py-7">
+      <div ref={skewRef} className="will-change-transform">
+        <div className="marquee-track">
+          {row.map((item, i) => (
+            <span key={i} className="flex shrink-0 items-center gap-10 whitespace-nowrap pr-10">
+              <span className="font-display text-3xl font-bold tracking-[-0.03em] text-foam/90 sm:text-4xl">{item}</span>
+              <span className="h-2.5 w-2.5 rounded-full bg-aqua/80 shadow-aqua" />
             </span>
-            <span className="h-2.5 w-2.5 rotate-45 bg-aqua/80" />
-          </span>
-        ))}
+          ))}
+        </div>
       </div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-abyss to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-abyss to-transparent" />
-    </div>
+      <div className="pointer-events-none absolute inset-y-0 left-0 w-28 bg-gradient-to-r from-abyss to-transparent" />
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-28 bg-gradient-to-l from-abyss to-transparent" />
+    </section>
   );
 }

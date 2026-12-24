@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BRAND_INFO } from "../data/farmData";
-import { Reveal, SplitReveal } from "../lib/anim";
+import { Reveal, SplitWords } from "../lib/motion";
 
 type FaqCategory = "All" | "Orders" | "Shipping" | "Fish Care";
 
@@ -17,7 +17,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     category: "Orders",
     q: "How do I order ornamental fish or live Moina culture?",
-    a: "Pick your favourite varieties here, tap “Add to Enquiry” (or click the WhatsApp icon on any card), and send us your pre-filled list on +91 81291 20437. We confirm live batch availability, real-time photos, and exact pricing directly.",
+    a: "Pick your favourite varieties here, tap “Add to list” (or use the WhatsApp link on any card), and send us your pre-filled list on +91 81291 20437. We confirm live batch availability, real-time photos, and exact pricing directly.",
   },
   {
     category: "Shipping",
@@ -32,7 +32,7 @@ const FAQ_ITEMS: FaqItem[] = [
   {
     category: "Fish Care",
     q: "Are your fish beginner-friendly for home aquariums?",
-    a: "Absolutely. Fancy Guppies, Red Platies, Swordtails, and Green Zebra Danios are hardy, vibrant, and ideal for beginners. Open any fish card for its full Care Sheet, or watch our 729 Malayalam guides on YouTube.",
+    a: "Absolutely. Fancy Guppies, Red Platies, Swordtails, and Green Zebra Danios are hardy, vibrant, and ideal for beginners. Open any fish card for its full care sheet, or watch our 729 Malayalam guides on YouTube.",
   },
   {
     category: "Orders",
@@ -53,19 +53,17 @@ export function FaqSection() {
 
   return (
     <section id="faq" className="relative py-32 sm:py-44">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+      <div className="mx-auto grid max-w-[1320px] grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
         <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
-          <Reveal>
-            <span className="font-mono-meta text-[11px] uppercase tracking-[0.25em] text-aqua">08 — FAQ</span>
-          </Reveal>
-          <SplitReveal
+          <span className="eyebrow text-aqua">08 — FAQ</span>
+          <SplitWords
             as="h2"
             text="Questions, answered."
             className="mt-5 font-display text-[clamp(2.4rem,5.6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foam"
           />
           <Reveal delay={0.1}>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-mist">
-              Can’t find it? Message the farm directly — usually within the hour.
+              Can’t find it? Message the farm directly on WhatsApp.
             </p>
             <a
               href={BRAND_INFO.defaultWhatsappUrl}
@@ -85,10 +83,8 @@ export function FaqSection() {
                 key={c}
                 type="button"
                 onClick={() => setCategory(c)}
-                className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-all cursor-pointer ${
-                  category === c
-                    ? "bg-foam text-abyss"
-                    : "border border-white/15 text-mist hover:border-aqua/50 hover:text-foam"
+                className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-all ${
+                  category === c ? "bg-foam text-abyss" : "border border-white/15 text-mist hover:border-aqua/50 hover:text-foam"
                 }`}
               >
                 {c}
@@ -105,7 +101,7 @@ export function FaqSection() {
                     type="button"
                     aria-expanded={open}
                     onClick={() => setOpenQuestion(open ? null : item.q)}
-                    className="flex w-full items-center justify-between gap-6 py-6 text-left cursor-pointer group"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-6 py-6 text-left"
                   >
                     <span className={`font-display text-lg font-bold tracking-[-0.02em] transition-colors sm:text-xl ${open ? "text-aqua" : "text-foam group-hover:text-aqua"}`}>
                       {item.q}

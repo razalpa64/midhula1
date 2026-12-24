@@ -1,78 +1,45 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { gsap, reducedMotion } from "../lib/motion";
 
-/**
- * Bioluminescent bubble cursor. Zero React re-renders — updates DOM
- * directly on mousemove. Expands + glows over [data-cursor] targets.
- */
+/** Dot + lagging ring cursor. The ring swells over elements marked data-cursor. */
 export function CustomCursor() {
-  const pillRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const pill = pillRef.current;
+    const dot = dotRef.current;
     const ring = ringRef.current;
-    if (!pill || !ring) return;
+    if (!dot || !ring) return;
+    if (!window.matchMedia("(pointer: fine)").matches || reducedMotion()) return;
 
-    const qx = gsap.quickTo(pill, "x", { duration: 0.22, ease: "power3.out" });
-    const qy = gsap.quickTo(pill, "y", { duration: 0.22, ease: "power3.out" });
-    const rx = gsap.quickTo(ring, "x", { duration: 0.5, ease: "power3.out" });
-    const ry = gsap.quickTo(ring, "y", { duration: 0.5, ease: "power3.out" });
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
+    const dx = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
+    const dy = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3.out" });
+    const rx = gsap.quickTo(ring, "x", { duration: 0.55, ease: "power3.out" });
+    const ry = gsap.quickTo(ring, "y", { duration: 0.55, ease: "power3.out" });
 
-    let activeLabel = "";
-
+    let hovering = false;
     const onMove = (e: MouseEvent) => {
-      qx(e.clientX);
-      qy(e.clientY);
+      dx(e.clientX);
+      dy(e.clientY);
       rx(e.clientX);
       ry(e.clientY);
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        "[data-cursor]"
-      );
-      const next = target?.dataset.cursor || "";
-      if (next !== activeLabel) {
-        activeLabel = next;
-        if (next) {
-          pill.textContent = next;
-          gsap.to(pill, {
-            opacity: 1,
-            scale: 1,
-            width: "auto",
-            paddingLeft: 14,
-            paddingRight: 14,
-            duration: 0.25,
-            ease: "back.out(2)",
-          });
-          gsap.to(ring, { scale: 1.8, opacity: 0.6, borderColor: "rgba(43,232,218,0.9)", duration: 0.3 });
-        } else {
-          gsap.to(pill, {
-            opacity: 0,
-            scale: 0.5,
-            width: 0,
-            paddingLeft: 0,
-            paddingRight: 0,
-            duration: 0.2,
-          });
-          gsap.to(ring, { scale: 1, opacity: 0.4, borderColor: "rgba(125,242,232,0.5)", duration: 0.3 });
-        }
+      const target = (e.target as HTMLElement | null)?.closest("[data-cursor]");
+      const next = !!target;
+      if (next !== hovering) {
+        hovering = next;
+        gsap.to(ring, {
+          scale: next ? 2.4 : 1,
+          backgroundColor: next ? "rgba(47,216,204,0.18)" : "rgba(47,216,204,0)",
+          duration: 0.45,
+          ease: "expo.out",
+        });
+        gsap.to(dot, { scale: next ? 0 : 1, duration: 0.3 });
       }
     };
 
-    const onLeave = () => {
-      activeLabel = "";
-      gsap.to(pill, { opacity: 0, scale: 0.5, width: 0, paddingLeft: 0, paddingRight: 0, duration: 0.2 });
-    };
-
     window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
-    };
+    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
   return (
@@ -80,13 +47,12 @@ export function CustomCursor() {
       <div
         ref={ringRef}
         aria-hidden="true"
-        className="pointer-events-none fixed top-0 left-0 z-[119] hidden md:block h-9 w-9 -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#7df2e8]/50 opacity-40"
+        className="pointer-events-none fixed left-0 top-0 z-[120] hidden h-10 w-10 rounded-full border border-aqua/60 md:block"
       />
       <div
-        ref={pillRef}
+        ref={dotRef}
         aria-hidden="true"
-        style={{ opacity: 0, transform: "translate(-50%, -50%) scale(0.5)", width: 0, paddingLeft: 0, paddingRight: 0 }}
-        className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center h-9 rounded-full bg-[#2be8da] font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#04141b] shadow-[0_0_24px_rgba(43,232,218,0.55)]"
+        className="pointer-events-none fixed left-0 top-0 z-[121] hidden h-2 w-2 rounded-full bg-aqua md:block"
       />
     </>
   );
