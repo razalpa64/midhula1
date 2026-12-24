@@ -1,75 +1,41 @@
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
-import { BRAND_INFO, DELIVERY_STEPS } from "../data/farmData";
+import { DELIVERY_STEPS } from "../data/farmData";
+import { Reveal, SplitReveal } from "../lib/anim";
 
 export function DeliverySection() {
-  const cardStyles = [
-    "bg-[#fffaf6] text-[#17120f] -rotate-1",
-    "bg-[#ff5400] text-[#fffaf6] rotate-1",
-    "bg-[#17120f] text-[#f8eee8] -rotate-1",
-  ];
-
   return (
-    <section id="dispatch" className="bg-[#f8eee8] py-24 sm:py-32 text-[#17120f]">
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-center">
-          <div className="lg:col-span-5">
-            <span className="inline-block rounded-full bg-[#ffdfd0] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff5400] -rotate-2">
-              How it ships
-            </span>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,4.5vw,3.7rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
-              Oxygen-packed for{" "}
-              <span className="font-serif-editorial italic font-normal text-[#ff5400]">safe arrival.</span>
-            </h2>
+    <section id="delivery" className="relative py-32 sm:py-44">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
+        <Reveal>
+          <span className="font-mono-meta text-[11px] uppercase tracking-[0.25em] text-aqua">05 — How it works</span>
+        </Reveal>
+        <SplitReveal
+          as="h2"
+          text="Three steps from pond to your tank."
+          className="mt-5 max-w-[16ch] font-display text-[clamp(2.4rem,5.6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foam"
+        />
 
-            <div className="mt-8 relative">
-              <div className="absolute -inset-2.5 rounded-[30px] bg-[#17120f] -rotate-2" aria-hidden="true" />
-              <div className="relative overflow-hidden rounded-[26px] border-[3px] border-[#17120f] aspect-[4/3] bg-[#fffaf6] rotate-1">
-                <img
-                  src="/images/generated/editorial-oxygen-craft.jpg"
-                  alt="Crystal-clear oxygen-filled live ornamental fish transport bags"
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            </div>
-
-            <div className="mt-7 flex items-start gap-3 rounded-[18px] bg-[#fffaf6] p-4 border-2 border-[#17120f]/12">
-              <ShieldCheck className="h-4 w-4 text-[#ff5400] shrink-0 mt-0.5" />
-              <p className="text-[12.5px] leading-[1.55] text-[#4e423b]">{BRAND_INFO.shippingNote}</p>
-            </div>
-          </div>
-
-          <div className="lg:col-span-7 flex flex-col gap-5">
-            {DELIVERY_STEPS.map((step, idx) => (
-              <div
-                key={step.stepNumber}
-                className={`sticker-pill rounded-[26px] border-2 border-[#17120f] p-7 sm:p-8 shadow-[5px_5px_0_#17120f] ${cardStyles[idx]}`}
-              >
-                <div className="flex items-center justify-between gap-4">
-                  <span className="font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] opacity-75">
+        <div className="relative mt-20 grid gap-6 md:grid-cols-3">
+          {/* connecting wave */}
+          <div className="pointer-events-none absolute left-0 right-0 top-14 hidden h-px bg-gradient-to-r from-transparent via-aqua/40 to-transparent md:block" />
+          {DELIVERY_STEPS.map((step, idx) => (
+            <Reveal key={step.stepNumber} delay={idx * 0.12}>
+              <article className="group relative h-full overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] p-8 transition-all duration-500 hover:-translate-y-2 hover:border-aqua/35 hover:bg-white/[0.06] sm:p-10">
+                <div className="absolute -right-6 -top-10 font-display text-[10rem] font-extrabold leading-none tracking-[-0.06em] text-aqua/[0.06] transition-colors duration-500 group-hover:text-aqua/[0.12]">
+                  {step.stepNumber}
+                </div>
+                <div className="relative flex h-full flex-col">
+                  <span className="inline-flex w-fit items-center gap-2 rounded-full bg-aqua/10 px-3 py-1 font-mono-meta text-[10px] font-semibold uppercase tracking-[0.18em] text-aqua">
+                    <span className="h-1.5 w-1.5 rounded-full bg-aqua" />
                     {step.tag}
                   </span>
-                  <span className="font-display text-3xl font-extrabold leading-none">{step.stepNumber}</span>
+                  <h3 className="mt-8 font-display text-2xl font-extrabold tracking-[-0.03em] text-foam sm:text-[28px]">
+                    {step.title}
+                  </h3>
+                  <p className="mt-4 text-[15px] leading-relaxed text-mist">{step.description}</p>
                 </div>
-                <h3 className="mt-3 font-display text-2xl sm:text-[27px] font-extrabold tracking-[-0.03em]">{step.title}</h3>
-                <p className="mt-2.5 text-[15px] leading-[1.6] opacity-85 max-w-[560px]">{step.description}</p>
-              </div>
-            ))}
-
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-4">
-              <span className="font-display text-lg font-extrabold">Questions about shipping to your city?</span>
-              <a
-                href={BRAND_INFO.defaultWhatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-6 py-3.5 text-[13.5px] font-bold text-[#fffaf6] border-2 border-[#17120f]"
-              >
-                Check PIN Code on WhatsApp
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
-            </div>
-          </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>

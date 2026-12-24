@@ -2,8 +2,8 @@ import { useEffect, useRef } from "react";
 import { ArrowUp } from "lucide-react";
 
 /**
- * Zero-re-render circular scroll progress & back-to-top pill.
- * Drives SVG strokeDashoffset & visibility directly via DOM refs in rAF.
+ * Circular scroll-progress + back-to-top. Updates the SVG ring directly
+ * in a rAF loop (no React re-renders).
  */
 export function ScrollProgressPill() {
   const btnRef = useRef<HTMLButtonElement>(null);
@@ -14,10 +14,9 @@ export function ScrollProgressPill() {
     const circle = circleRef.current;
     if (!btn || !circle) return;
 
-    const radius = 19;
-    const circ = 2 * Math.PI * radius;
+    const r = 19;
+    const circ = 2 * Math.PI * r;
     circle.style.strokeDasharray = `${circ}`;
-    circle.style.strokeDashoffset = `${circ}`;
 
     let ticking = false;
     const update = () => {
@@ -25,26 +24,18 @@ export function ScrollProgressPill() {
       const total = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = total > 0 ? Math.min(1, Math.max(0, y / total)) : 0;
       circle.style.strokeDashoffset = `${circ - ratio * circ}`;
-
-      if (y > 360) {
-        btn.style.opacity = "1";
-        btn.style.transform = "scale(1)";
-        btn.style.pointerEvents = "auto";
-      } else {
-        btn.style.opacity = "0";
-        btn.style.transform = "scale(0.75)";
-        btn.style.pointerEvents = "none";
-      }
+      const show = y > 500;
+      btn.style.opacity = show ? "1" : "0";
+      btn.style.transform = show ? "scale(1)" : "scale(0.7)";
+      btn.style.pointerEvents = show ? "auto" : "none";
       ticking = false;
     };
-
     const onScroll = () => {
       if (!ticking) {
         ticking = true;
-        window.requestAnimationFrame(update);
+        requestAnimationFrame(update);
       }
     };
-
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -55,28 +46,16 @@ export function ScrollProgressPill() {
       ref={btnRef}
       type="button"
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-      data-cursor="TOP ↑"
+      data-cursor="Top"
       aria-label="Scroll back to top"
-      style={{ opacity: 0, transform: "scale(0.75)", pointerEvents: "none" }}
-      className="fixed bottom-6 right-5 sm:right-7 z-[85] inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#fffaf6] text-[#17120f] border-2 border-[#17120f] shadow-[4px_4px_0_#ff5400] cursor-pointer transition-[opacity,transform,background-color,color] duration-250 hover:bg-[#17120f] hover:text-[#f8eee8]"
+      style={{ opacity: 0, transform: "scale(0.7)", pointerEvents: "none" }}
+      className="fixed bottom-6 right-6 z-[60] flex h-14 w-14 items-center justify-center rounded-full glass text-aqua transition-all duration-300 cursor-pointer"
     >
-      <svg
-        className="absolute inset-0 -rotate-90 w-full h-full pointer-events-none"
-        viewBox="0 0 48 48"
-        aria-hidden="true"
-      >
-        <circle
-          ref={circleRef}
-          cx="24"
-          cy="24"
-          r={19}
-          fill="none"
-          stroke="#ff5400"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
+      <svg className="absolute inset-0 -rotate-90" viewBox="0 0 44 44" aria-hidden="true">
+        <circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,0.1)" strokeWidth="2.5" />
+        <circle ref={circleRef} cx="22" cy="22" r="19" fill="none" stroke="#2be8da" strokeWidth="2.5" strokeLinecap="round" />
       </svg>
-      <ArrowUp className="h-4 w-4 relative z-10" />
+      <ArrowUp className="h-5 w-5" />
     </button>
   );
 }
