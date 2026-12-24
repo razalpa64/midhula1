@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowUpRight, Check, LayoutGrid, List, Plus } from "lucide-react";
 import {
   buildFishEnquiryMessage,
@@ -8,7 +8,7 @@ import {
   type FishCategory,
   type FishItem,
 } from "../data/farmData";
-import { DrawUnderline } from "./Doodles";
+import { SplitWords, gsap, reducedMotion } from "../lib/motion";
 
 interface SpeciesCollectionProps {
   bagIds: string[];
@@ -16,187 +16,134 @@ interface SpeciesCollectionProps {
   onSelectFish: (fish: FishItem) => void;
 }
 
-export function SpeciesCollection({
-  bagIds,
-  onToggleBag,
-  onSelectFish,
-}: SpeciesCollectionProps) {
+export function SpeciesCollection({ bagIds, onToggleBag, onSelectFish }: SpeciesCollectionProps) {
   const [category, setCategory] = useState<FishCategory>("All");
-  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-  const [hoveredFish, setHoveredFish] = useState<FishItem | null>(null);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
+  const [mode, setMode] = useState<"grid" | "index">("grid");
+  const scopeRef = useRef<HTMLDivElement>(null);
 
   const filtered =
-    category === "All"
-      ? FISH_COLLECTION
-      : FISH_COLLECTION.filter((item) => item.category === category);
+    category === "All" ? FISH_COLLECTION : FISH_COLLECTION.filter((f) => f.category === category);
 
-  const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setCursorPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
-  };
+  // Re-stagger items whenever the filter or layout changes
+  useLayoutEffect(() => {
+    const el = scopeRef.current;
+    if (!el || reducedMotion()) return;
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        ".species-item",
+        { y: 34, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.8, stagger: 0.06, ease: "expo.out", clearProps: "transform,opacity" }
+      );
+    }, el);
+    return () => ctx.revert();
+  }, [category, mode]);
 
   return (
-    <section
-      id="collection"
-      className="relative bg-[#f8eee8] py-24 sm:py-32 text-[#17120f]"
-    >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
+    <section id="collection" className="relative py-32 sm:py-44">
+      <div ref={scopeRef} className="mx-auto max-w-[1320px] px-5 sm:px-8">
+        <div className="mb-12 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <span className="inline-block rounded-full bg-[#cdeeea] border-2 border-[#17120f]/12 px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e8c88] -rotate-1">
-              Curated Index
-            </span>
-            <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
-              Fish, Shrimp &{" "}
-              <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
-                  Live Feeds
-                </span>
-                <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
-              </span>
-            </h2>
+            <span className="eyebrow text-aqua">Curated index · {FISH_COLLECTION.length} listings</span>
+            <SplitWords
+              as="h2"
+              text="Fish, shrimp & live feeds."
+              className="mt-5 font-display text-[clamp(2.4rem,5.6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foam"
+            />
           </div>
-
-          <div className="inline-flex items-center self-start lg:self-end rounded-full border-2 border-[#17120f] bg-[#fffaf6] p-1 shadow-[3px_3px_0_#17120f]">
-            <button
-              type="button"
-              onClick={() => setViewMode("grid")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold transition-all cursor-pointer ${
-                viewMode === "grid"
-                  ? "bg-[#17120f] text-[#f8eee8]"
-                  : "text-[#4e423b] hover:text-[#17120f]"
-              }`}
-            >
-              <LayoutGrid className="h-3.5 w-3.5" />
-              Grid
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("list")}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-[12px] font-bold transition-all cursor-pointer ${
-                viewMode === "list"
-                  ? "bg-[#17120f] text-[#f8eee8]"
-                  : "text-[#4e423b] hover:text-[#17120f]"
-              }`}
-            >
-              <List className="h-3.5 w-3.5" />
-              Index
-            </button>
-          </div>
-        </div>
-
-        {/* Filter Pills */}
-        <div className="flex flex-wrap gap-2 pb-10 mb-10 border-b-2 border-[#17120f]/12">
-          {FISH_CATEGORIES.map((cat) => {
-            const active = cat === category;
-            return (
+          <div className="inline-flex items-center self-start rounded-full border border-white/10 bg-white/[0.04] p-1 backdrop-blur-md lg:self-end">
+            {(
+              [
+                { id: "grid", label: "Grid", Icon: LayoutGrid },
+                { id: "index", label: "Index", Icon: List },
+              ] as const
+            ).map(({ id, label, Icon }) => (
               <button
-                key={cat}
+                key={id}
                 type="button"
-                onClick={() => setCategory(cat)}
-                className={`rounded-full px-4 py-2 text-[12.5px] font-bold transition-all cursor-pointer border-2 ${
-                  active
-                    ? "bg-[#0e8c88] border-[#17120f] text-[#fffaf6] shadow-[3px_3px_0_#17120f]"
-                    : "border-[#17120f]/18 bg-[#fffaf6] text-[#17120f] hover:border-[#17120f]"
+                onClick={() => setMode(id)}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-5 py-2.5 text-[13px] font-bold transition-all ${
+                  mode === id ? "bg-aqua text-abyss" : "text-mist hover:text-foam"
                 }`}
               >
-                {cat}
+                <Icon className="h-3.5 w-3.5" />
+                {label}
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        {viewMode === "grid" ? (
-          <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mb-12 flex flex-wrap gap-2">
+          {FISH_CATEGORIES.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setCategory(cat)}
+              className={`cursor-pointer rounded-full px-4 py-2 text-[13px] font-semibold transition-all ${
+                cat === category
+                  ? "bg-foam text-abyss"
+                  : "border border-white/15 text-mist hover:border-aqua/50 hover:text-foam"
+              }`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {mode === "grid" ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filtered.map((fish) => {
               const inBag = bagIds.includes(fish.id);
               return (
                 <article
                   key={fish.id}
-                  className="group flex flex-col overflow-hidden rounded-[26px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[5px_5px_0_#17120f] hover:shadow-[7px_7px_0_#0e8c88] hover:-translate-y-1 transition-all duration-300"
+                  className="species-item group flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-white/10 bg-deep/60 transition-[transform,border-color,box-shadow] duration-500 hover:-translate-y-1.5 hover:border-aqua/35 hover:shadow-aqua"
                 >
                   <button
                     type="button"
+                    data-cursor="open"
                     onClick={() => onSelectFish(fish)}
-                    className="relative aspect-[4/3] w-full overflow-hidden bg-[#17120f] text-left cursor-pointer border-b-2 border-[#17120f]"
+                    className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden text-left"
                   >
                     <img
                       src={fish.imageSrc}
                       alt={fish.imageAlt}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-110"
                     />
                     <img
-                      src={fish.obsidianImageSrc}
+                      src={fish.hoverImageSrc}
                       alt=""
                       aria-hidden="true"
                       loading="lazy"
-                      className="curtain-alt absolute inset-0 h-full w-full object-cover"
+                      className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
                     />
-                    <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                      <span className="rounded-full bg-[#0e8c88] border border-[#17120f] px-2.5 py-0.5 font-mono-meta text-[10px] font-bold text-[#fffaf6]">
-                        {fish.index}
-                      </span>
-                      <span className="rounded-full bg-[#f8eee8]/95 border border-[#17120f]/20 px-2.5 py-0.5 font-mono-meta text-[10px] font-semibold text-[#17120f]">
-                        {fish.category}
-                      </span>
-                    </div>
-                    <span className="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1 rounded-full bg-[#17120f] px-3 py-1.5 text-[11px] font-bold text-[#f8eee8] opacity-0 translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-                      Care Sheet
-                      <ArrowUpRight className="h-3 w-3" />
+                    <span className="absolute left-4 top-4 rounded-full bg-abyss/70 px-3 py-1 font-mono text-[10px] font-semibold text-aqua backdrop-blur-md">
+                      {fish.index}
                     </span>
                   </button>
-
-                  <div className="p-6 flex flex-1 flex-col">
-                    <h3 className="font-display text-[21px] font-extrabold tracking-[-0.025em] text-[#17120f] group-hover:text-[#0e8c88] transition-colors">
-                      <button
-                        type="button"
-                        onClick={() => onSelectFish(fish)}
-                        className="text-left cursor-pointer"
-                      >
-                        {fish.name}
-                      </button>
-                    </h3>
-                    <p className="font-mono-meta text-[11px] italic text-[#7f6f65] mt-0.5">
-                      {fish.scientificName}
-                    </p>
-                    <p className="mt-3 text-[14px] leading-[1.58] text-[#4e423b] line-clamp-2">
-                      {fish.shortDescription}
-                    </p>
-
-                    <div className="mt-auto pt-5 flex items-center gap-2.5">
+                  <div className="flex flex-1 flex-col p-6">
+                    <div className="eyebrow text-[10px] text-aqua">{fish.category}</div>
+                    <h3 className="mt-2 font-display text-xl font-extrabold tracking-[-0.03em] text-foam">{fish.name}</h3>
+                    <p className="mt-1 font-serif text-[15px] italic text-mist/70">{fish.scientificName}</p>
+                    <p className="mt-4 text-[14px] leading-relaxed text-mist">{fish.shortDescription}</p>
+                    <div className="mt-auto flex items-center justify-between gap-3 pt-6">
                       <button
                         type="button"
                         onClick={() => onToggleBag(fish)}
-                        className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-[12.5px] font-bold transition-all cursor-pointer border-2 ${
-                          inBag
-                            ? "bg-[#17120f] border-[#17120f] text-[#f8eee8]"
-                            : "border-[#17120f] bg-[#f8eee8] text-[#17120f] hover:bg-[#17120f] hover:text-[#f8eee8]"
+                        className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors ${
+                          inBag ? "bg-aqua text-abyss" : "border border-white/20 text-foam hover:border-aqua hover:text-aqua"
                         }`}
                       >
-                        {inBag ? (
-                          <>
-                            <Check className="h-3.5 w-3.5" />
-                            Added to List
-                          </>
-                        ) : (
-                          <>
-                            <Plus className="h-3.5 w-3.5" />
-                            Add to Enquiry
-                          </>
-                        )}
+                        {inBag ? <Check className="h-3.5 w-3.5" /> : <Plus className="h-3.5 w-3.5" />}
+                        {inBag ? "In list" : "Add to list"}
                       </button>
-
                       <a
                         href={buildWhatsAppUrl(buildFishEnquiryMessage(fish.name))}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] text-[#fffaf6] transition-colors hover:bg-[#17120f]"
-                        title={`Enquire about ${fish.name} on WhatsApp`}
-                        aria-label={`Enquire about ${fish.name} on WhatsApp`}
+                        className="inline-flex items-center gap-1 text-[12.5px] font-bold text-mist hover:text-aqua"
                       >
-                        <ArrowUpRight className="h-4 w-4" />
+                        Enquire <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     </div>
                   </div>
@@ -205,79 +152,43 @@ export function SpeciesCollection({
             })}
           </div>
         ) : (
-          <div
-            className="relative"
-            onMouseMove={handleListMouseMove}
-            onMouseLeave={() => setHoveredFish(null)}
-          >
-            {hoveredFish && (
-              <div
-                className="pointer-events-none hidden lg:block absolute z-30 h-[200px] w-[270px] overflow-hidden rounded-[20px] border-2 border-[#17120f] shadow-[6px_6px_0_#0e8c88] bg-[#17120f]"
-                style={{
-                  transform: `translate3d(${cursorPos.x + 28}px, ${cursorPos.y - 100}px, 0)`,
-                }}
-              >
-                <img
-                  src={hoveredFish.obsidianImageSrc}
-                  alt=""
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            )}
-
-            <div className="flex flex-col gap-3">
-              {filtered.map((fish) => {
-                const inBag = bagIds.includes(fish.id);
-                return (
-                  <div
-                    key={fish.id}
-                    onMouseEnter={() => setHoveredFish(fish)}
-                    className="group flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between rounded-[20px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[3px_3px_0_#17120f] hover:shadow-[5px_5px_0_#0e8c88] transition-all duration-200"
+          <div className="border-t border-white/10">
+            {filtered.map((fish) => {
+              const inBag = bagIds.includes(fish.id);
+              return (
+                <div
+                  key={fish.id}
+                  className="species-item group relative flex flex-col gap-4 overflow-hidden border-b border-white/10 py-7 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <button
+                    type="button"
+                    data-cursor="open"
+                    onClick={() => onSelectFish(fish)}
+                    className="flex items-baseline gap-5 text-left"
                   >
+                    <span className="font-mono text-[12px] text-aqua">{fish.index}</span>
+                    <span className="font-display text-2xl font-extrabold tracking-[-0.035em] text-foam transition-transform duration-500 group-hover:translate-x-3 group-hover:text-aqua sm:text-4xl">
+                      {fish.name}
+                    </span>
+                  </button>
+                  <div className="flex items-center gap-4 pl-10 sm:pl-0">
+                    <span className="eyebrow text-[10px] text-mist/70">{fish.category}</span>
                     <button
                       type="button"
-                      onClick={() => onSelectFish(fish)}
-                      className="flex items-baseline gap-5 text-left cursor-pointer flex-1"
+                      onClick={() => onToggleBag(fish)}
+                      className={`cursor-pointer rounded-full px-4 py-2 text-[12px] font-bold ${
+                        inBag ? "bg-aqua text-abyss" : "border border-white/20 text-foam hover:border-aqua"
+                      }`}
                     >
-                      <span className="font-mono-meta text-[12px] font-bold text-[#0e8c88]">
-                        {fish.index}
-                      </span>
-                      <div>
-                        <h3 className="font-display text-2xl sm:text-[26px] font-extrabold tracking-[-0.03em] text-[#17120f] group-hover:text-[#0e8c88] transition-colors">
-                          {fish.name}
-                        </h3>
-                        <p className="font-mono-meta text-[11px] text-[#7f6f65] mt-1">
-                          {fish.category} · {fish.careSheet.temperature} ·{" "}
-                          {fish.careSheet.tankSize}
-                        </p>
-                      </div>
+                      {inBag ? "In list" : "Add"}
                     </button>
-
-                    <div className="flex items-center gap-2 sm:pl-4">
-                      <button
-                        type="button"
-                        onClick={() => onToggleBag(fish)}
-                        className={`rounded-full px-4 py-2 text-[12px] font-bold transition-all cursor-pointer border-2 ${
-                          inBag
-                            ? "bg-[#17120f] border-[#17120f] text-[#f8eee8]"
-                            : "border-[#17120f] bg-[#f8eee8] text-[#17120f] hover:bg-[#0e8c88] hover:text-[#fffaf6]"
-                        }`}
-                      >
-                        {inBag ? "In List ✓" : "+ Enquiry"}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => onSelectFish(fish)}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] text-[#fffaf6] hover:bg-[#17120f] transition-colors cursor-pointer"
-                        aria-label={`View care sheet for ${fish.name}`}
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </button>
-                    </div>
                   </div>
-                );
-              })}
-            </div>
+                  <div className="pointer-events-none absolute right-16 top-1/2 hidden h-36 w-56 -translate-y-1/2 overflow-hidden rounded-2xl lg:block [clip-path:inset(0_0_0_100%)] transition-[clip-path] duration-700 group-hover:[clip-path:inset(0_0_0_0)]">
+                    <img src={fish.obsidianImageSrc} alt="" className="h-full w-full object-cover" />
+                  </div>
+                </div>
+              );
+            })}
           </div>
         )}
       </div>

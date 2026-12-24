@@ -1,65 +1,59 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
+import { gsap, reducedMotion } from "../lib/motion";
 
-/**
- * Zero-re-render tactile floating cursor label.
- * Updates DOM textContent & classes directly instead of triggering React state on mousemove.
- */
+/** Dot + lagging ring cursor. The ring swells over elements marked data-cursor. */
 export function CustomCursor() {
-  const pillRef = useRef<HTMLDivElement>(null);
+  const dotRef = useRef<HTMLDivElement>(null);
+  const ringRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    if (!window.matchMedia("(pointer: fine)").matches) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dot = dotRef.current;
+    const ring = ringRef.current;
+    if (!dot || !ring) return;
+    if (!window.matchMedia("(pointer: fine)").matches || reducedMotion()) return;
 
-    const pill = pillRef.current;
-    if (!pill) return;
+    gsap.set([dot, ring], { xPercent: -50, yPercent: -50 });
+    const dx = gsap.quickTo(dot, "x", { duration: 0.12, ease: "power3.out" });
+    const dy = gsap.quickTo(dot, "y", { duration: 0.12, ease: "power3.out" });
+    const rx = gsap.quickTo(ring, "x", { duration: 0.55, ease: "power3.out" });
+    const ry = gsap.quickTo(ring, "y", { duration: 0.55, ease: "power3.out" });
 
-    const qx = gsap.quickTo(pill, "x", { duration: 0.24, ease: "power3.out" });
-    const qy = gsap.quickTo(pill, "y", { duration: 0.24, ease: "power3.out" });
-    let activeLabel = "";
-
+    let hovering = false;
     const onMove = (e: MouseEvent) => {
-      qx(e.clientX);
-      qy(e.clientY);
-      const target = (e.target as HTMLElement | null)?.closest<HTMLElement>(
-        "[data-cursor]"
-      );
-      const next = target?.dataset.cursor || "";
-      if (next !== activeLabel) {
-        activeLabel = next;
-        if (next) {
-          pill.textContent = next;
-          pill.style.opacity = "1";
-          pill.style.transform = "translate(-50%, -50%) scale(1)";
-        } else {
-          pill.style.opacity = "0";
-          pill.style.transform = "translate(-50%, -50%) scale(0.55)";
-        }
+      dx(e.clientX);
+      dy(e.clientY);
+      rx(e.clientX);
+      ry(e.clientY);
+      const target = (e.target as HTMLElement | null)?.closest("[data-cursor]");
+      const next = !!target;
+      if (next !== hovering) {
+        hovering = next;
+        gsap.to(ring, {
+          scale: next ? 2.4 : 1,
+          backgroundColor: next ? "rgba(47,216,204,0.18)" : "rgba(47,216,204,0)",
+          duration: 0.45,
+          ease: "expo.out",
+        });
+        gsap.to(dot, { scale: next ? 0 : 1, duration: 0.3 });
       }
     };
 
-    const onLeave = () => {
-      activeLabel = "";
-      pill.style.opacity = "0";
-      pill.style.transform = "translate(-50%, -50%) scale(0.55)";
-    };
-
     window.addEventListener("mousemove", onMove, { passive: true });
-    document.addEventListener("mouseleave", onLeave);
-    return () => {
-      window.removeEventListener("mousemove", onMove);
-      document.removeEventListener("mouseleave", onLeave);
-    };
+    return () => window.removeEventListener("mousemove", onMove);
   }, []);
 
   return (
-    <div
-      ref={pillRef}
-      aria-hidden="true"
-      style={{ opacity: 0, transform: "translate(-50%, -50%) scale(0.55)" }}
-      className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] px-3.5 py-1.5 font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#fffaf6] shadow-[3px_3px_0_#17120f] transition-[opacity,transform] duration-150 will-change-transform"
-    />
+    <>
+      <div
+        ref={ringRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[120] hidden h-10 w-10 rounded-full border border-aqua/60 md:block"
+      />
+      <div
+        ref={dotRef}
+        aria-hidden="true"
+        className="pointer-events-none fixed left-0 top-0 z-[121] hidden h-2 w-2 rounded-full bg-aqua md:block"
+      />
+    </>
   );
 }

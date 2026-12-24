@@ -1,44 +1,55 @@
 @import "tailwindcss";
 
+/* ==========================================================
+   MIDHULA · TIDE — aquatic design system
+   Deep lagoon darks, pearl light tides, bioluminescent aqua.
+   ========================================================== */
 @theme {
-  --color-linen: #f8eee8;
-  --color-linen-deep: #f0e2d7;
-  --color-linen-card: #fffaf6;
-  --color-ink: #17120f;
-  --color-ink-soft: #4e423b;
-  --color-ink-muted: #7f6f65;
-  --color-orange: #0e8c88; /* aquatic teal accent */
-  --color-orange-dark: #0a6f6b;
-  --color-orange-soft: #cdeeea;
+  --color-abyss: #03161d;
+  --color-deep: #08303b;
+  --color-lagoon: #0f6e73;
+  --color-aqua: #2fd8cc;
+  --color-mint: #9af3e4;
+  --color-pearl: #f0faf8;
+  --color-foam: #dff3f0;
+  --color-mist: #9fc4c6;
+  --color-ink: #062a33;
+  --color-ink-soft: #3c6168;
+  --color-coral: #ff7f6e;
 
-  --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --ease-tide: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-aqua: 0 24px 70px -22px rgba(47, 216, 204, 0.55);
+  --shadow-deep: 0 40px 90px -36px rgba(0, 0, 0, 0.75);
 }
 
 @layer base {
   html {
-    background-color: #f8eee8;
-    color: #17120f;
-    font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #03161d;
+    color: #dff3f0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: clip;
   }
-
   body {
     margin: 0;
-    background-color: #f8eee8;
-    color: #17120f;
     overflow-x: clip;
+    font-family: var(--font-display);
   }
-
   ::selection {
-    background-color: #0e8c88;
-    color: #f8eee8;
+    background: #2fd8cc;
+    color: #03161d;
+  }
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
   }
 }
 
+/* Lenis */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -50,16 +61,6 @@ html.lenis body {
   overscroll-behavior: contain;
 }
 
-.font-display {
-  font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
-}
-.font-serif-editorial {
-  font-family: "Instrument Serif", Georgia, serif;
-}
-.font-mono-meta {
-  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-}
-
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
@@ -68,77 +69,44 @@ html.lenis body {
   display: none;
 }
 
-.paper-grain {
-  display: none;
+/* Type + surfaces */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.glass {
+  background: rgba(8, 48, 59, 0.5);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(154, 243, 228, 0.14);
+}
+.text-shine {
+  background: linear-gradient(100deg, #dff3f0 35%, #2fd8cc 50%, #dff3f0 65%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shine 7s linear infinite;
 }
 
-.sticker-pill {
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
-}
-.sticker-pill:hover {
-  transform: scale(1.06) rotate(0deg) !important;
-}
-
-.pill-bounce {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.25s ease;
-}
-.pill-bounce:hover {
-  transform: translateY(-2px) scale(1.02);
-}
-.pill-bounce::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  transform: translateY(104%);
-  border-radius: inherit;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.pill-bounce:hover::before {
-  transform: translateY(0);
-}
-.pill-orange-bg::before {
-  background-color: #17120f;
-}
-.pill-ink-bg::before {
-  background-color: #0e8c88;
-}
-
-.curtain-alt {
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 0.6s cubic-bezier(0.77, 0, 0.175, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-  transform: scale(1.06);
-}
-.group:hover .curtain-alt {
-  clip-path: inset(0 0 0 0);
-  transform: scale(1);
-}
-
-@keyframes two26Marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
+/* Marquee */
 .marquee-track {
   display: flex;
   width: max-content;
+  animation: marquee 44s linear infinite;
   will-change: transform;
-  animation: two26Marquee 30s linear infinite;
 }
 .marquee-track:hover {
   animation-play-state: paused;
 }
 
+/* FAQ / accordion height animation */
 .faq-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.6s var(--ease-tide);
 }
 .faq-body[data-open="true"] {
   grid-template-rows: 1fr;
@@ -147,8 +115,65 @@ html.lenis body {
   overflow: hidden;
 }
 
+/* Ambient caustics + grain (fixed backdrop) */
+.caustic-a {
+  animation: caustic 24s ease-in-out infinite;
+}
+.caustic-b {
+  animation: caustic 32s ease-in-out infinite reverse;
+}
+.grain-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 8s steps(6) infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+@keyframes shine {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+@keyframes caustic {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(5vw, 4vh, 0) scale(1.15);
+  }
+}
+@keyframes grain {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-4%, -6%);
+  }
+}
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
