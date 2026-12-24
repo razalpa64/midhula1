@@ -1,24 +1,23 @@
 import { MARQUEE_ITEMS } from "../data/farmData";
 
 export function MarqueeStrip() {
-  const row = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+  const repeated = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+
   return (
     <div
-      id="marquee"
-      className="relative overflow-hidden border-y border-white/10 bg-tide/60 py-5 backdrop-blur-sm"
+      className="relative overflow-hidden bg-[#ff5400] py-4 text-[#fffaf6] select-none border-y-2 border-[#17120f]"
+      aria-label="Midhula Farm Hut highlights"
     >
-      <div className="marquee-track gap-10 pr-10">
-        {row.map((item, i) => (
-          <span key={i} className="flex shrink-0 items-center gap-10 whitespace-nowrap">
-            <span className="font-display text-2xl font-extrabold tracking-[-0.03em] text-foam/90 sm:text-3xl">
+      <div className="marquee-track items-center gap-10">
+        {repeated.map((item, idx) => (
+          <div key={`${item}-${idx}`} className="flex items-center gap-10 shrink-0">
+            <span className="font-display text-[15px] sm:text-[18px] font-bold tracking-[-0.02em] whitespace-nowrap">
               {item}
             </span>
-            <span className="h-2.5 w-2.5 rotate-45 bg-aqua/80" />
-          </span>
+            <span className="inline-block h-2 w-2 rounded-full bg-[#17120f] shrink-0" aria-hidden="true" />
+          </div>
         ))}
       </div>
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-abyss to-transparent" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-24 bg-gradient-to-l from-abyss to-transparent" />
     </div>
   );
 }

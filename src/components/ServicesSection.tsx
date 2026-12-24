@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Droplets, Fish, PackageCheck, PlayCircle } from "lucide-react";
 import { BRAND_INFO, buildWhatsAppUrl } from "../data/farmData";
-import { Reveal, SplitReveal } from "../lib/anim";
+import { DrawUnderline } from "./Doodles";
 
 interface ServiceItem {
   id: string;
@@ -13,6 +13,7 @@ interface ServiceItem {
   ctaLabel: string;
   ctaUrl: string;
   icon: typeof Fish;
+  accentBg: string;
 }
 
 const SERVICES: ServiceItem[] = [
@@ -33,6 +34,7 @@ const SERVICES: ServiceItem[] = [
       "Hello Midhula Farm Hut, I would like to know which ornamental fish batches are currently available."
     ),
     icon: Fish,
+    accentBg: "bg-[#ffdfd0]",
   },
   {
     id: "feeds",
@@ -51,6 +53,7 @@ const SERVICES: ServiceItem[] = [
       "Hello Midhula Farm Hut, I am interested in live Moina culture / Artemia capsules / Spirulina flakes."
     ),
     icon: Droplets,
+    accentBg: "bg-[#f0e2d7]",
   },
   {
     id: "shipping",
@@ -69,6 +72,7 @@ const SERVICES: ServiceItem[] = [
       "Hello Midhula Farm Hut, could you confirm live fish courier availability and dispatch days to my PIN code?"
     ),
     icon: PackageCheck,
+    accentBg: "bg-[#ff5400] text-[#fffaf6]",
   },
   {
     id: "guidance",
@@ -85,6 +89,7 @@ const SERVICES: ServiceItem[] = [
     ctaLabel: "Explore YouTube Library",
     ctaUrl: BRAND_INFO.social.youtube.url,
     icon: PlayCircle,
+    accentBg: "bg-[#17120f] text-[#f8eee8]",
   },
 ];
 
@@ -92,105 +97,117 @@ export function ServicesSection() {
   const [activeId, setActiveId] = useState(SERVICES[0].id);
 
   return (
-    <section id="services" className="relative py-32 sm:py-44">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8">
-        <div className="mb-16 flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-[760px]">
-            <Reveal>
-              <span className="font-mono-meta text-[11px] uppercase tracking-[0.25em] text-aqua">03 — Services</span>
-            </Reveal>
-            <SplitReveal
-              as="h2"
-              text="More than fish — the whole setup."
-              className="mt-5 font-display text-[clamp(2.4rem,5.6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foam"
-            />
+    <section
+      id="services"
+      className="bg-[#f0e2d7] py-24 sm:py-32 text-[#17120f] border-y-2 border-[#17120f]/10"
+    >
+      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-14">
+          <div className="max-w-[700px]">
+            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400] -rotate-1">
+              What We Do
+            </span>
+            <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
+              More than fish —{" "}
+              <span className="relative inline-block">
+                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                  the whole setup.
+                </span>
+                <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
+              </span>
+            </h2>
           </div>
-          <Reveal>
-            <p className="max-w-[360px] text-[15px] leading-relaxed text-mist">
-              Open any service to see how we help beginners, breeders, and planted-tank
-              enthusiasts across India.
-            </p>
-          </Reveal>
+
+          <p className="max-w-[380px] text-[15px] leading-[1.6] text-[#4e423b] font-medium">
+            Click any service below to see how we help beginners, breeders, and
+            planted-tank enthusiasts across India.
+          </p>
         </div>
 
-        <div className="flex flex-col gap-3">
-          {SERVICES.map((service, idx) => {
+        {/* Two26-Inspired Interactive Expanding Service Rows */}
+        <div className="flex flex-col gap-4">
+          {SERVICES.map((service) => {
             const isActive = activeId === service.id;
             const Icon = service.icon;
             return (
-              <Reveal key={service.id} delay={idx * 0.05}>
-                <div
-                  role="button"
-                  tabIndex={0}
-                  aria-expanded={isActive}
-                  data-cursor={isActive ? "Close" : "Open"}
-                  onClick={() => setActiveId(service.id)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter" || e.key === " ") setActiveId(service.id);
-                  }}
-                  className={`group relative overflow-hidden rounded-[1.75rem] border transition-all duration-500 cursor-pointer ${
-                    isActive
-                      ? "border-aqua/40 bg-gradient-to-br from-tide to-trench shadow-aqua"
-                      : "border-white/10 bg-white/[0.03] hover:border-aqua/25 hover:bg-white/[0.06]"
-                  }`}
-                >
-                  <div className="flex flex-col gap-5 px-6 py-7 sm:flex-row sm:items-center sm:justify-between sm:px-10">
-                    <div className="flex items-center gap-5 sm:gap-8">
-                      <span className="font-mono-meta text-[13px] font-semibold text-aqua">{service.number}</span>
-                      <span
-                        className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-all duration-500 ${
-                          isActive ? "bg-aqua text-abyss rotate-[-8deg]" : "bg-aqua/10 text-aqua"
-                        }`}
-                      >
-                        <Icon className="h-5 w-5" />
-                      </span>
-                      <h3 className="font-display text-2xl font-extrabold tracking-[-0.035em] text-foam sm:text-[34px]">
-                        {service.title}
-                      </h3>
-                    </div>
-                    <div className="flex items-center gap-3 self-start sm:self-center">
-                      <span className="hidden rounded-full border border-white/10 px-3 py-1 font-mono-meta text-[10px] uppercase tracking-[0.14em] text-mist md:inline-block">
-                        {service.shortTag}
-                      </span>
-                      <span
-                        className={`inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-500 ${
-                          isActive ? "rotate-45 border-aqua bg-aqua text-abyss" : "border-white/15 text-foam"
-                        }`}
-                      >
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
+              <div
+                key={service.id}
+                onClick={() => setActiveId(service.id)}
+                className={`rounded-[26px] border-2 border-[#17120f] transition-all duration-300 cursor-pointer ${
+                  isActive
+                    ? "bg-[#fffaf6] shadow-[6px_6px_0_#ff5400]"
+                    : "bg-[#f8eee8]/80 hover:bg-[#fffaf6] shadow-[3px_3px_0_#17120f]"
+                }`}
+              >
+                <div className="flex flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+                  <div className="flex items-center gap-4 sm:gap-6">
+                    <span className="font-mono-meta text-[13px] font-bold text-[#ff5400]">
+                      {service.number}
+                    </span>
+                    <span
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] ${
+                        isActive
+                          ? "bg-[#ff5400] text-[#fffaf6]"
+                          : "bg-[#f8eee8] text-[#17120f]"
+                      } transition-colors`}
+                    >
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <h3 className="font-display text-2xl sm:text-[30px] font-extrabold tracking-[-0.03em] text-[#17120f]">
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <div className="faq-body" data-open={isActive}>
-                    <div>
-                      <div className="grid grid-cols-1 gap-8 border-t border-white/10 px-6 pb-8 pt-6 sm:px-10 lg:grid-cols-12">
-                        <p className="text-[15px] leading-relaxed text-mist lg:col-span-5">{service.description}</p>
-                        <ul className="flex flex-col gap-3 lg:col-span-4">
-                          {service.highlights.map((h) => (
-                            <li key={h} className="flex items-start gap-3 text-[14px] font-semibold text-foam">
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-aqua shadow-aqua" />
-                              <span>{h}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <div className="flex items-end lg:col-span-3 lg:justify-end">
-                          <a
-                            href={service.ctaUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-2 rounded-full bg-aqua px-5 py-3 text-[13px] font-bold text-abyss transition-transform hover:-translate-y-0.5"
+                  <div className="flex items-center gap-3 self-start sm:self-center">
+                    <span className="rounded-full border border-[#17120f]/15 bg-[#f0e2d7] px-3 py-1 font-mono-meta text-[10px] font-semibold uppercase tracking-[0.12em] text-[#17120f]">
+                      {service.shortTag}
+                    </span>
+                    <span
+                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#17120f] transition-transform duration-300 ${
+                        isActive ? "bg-[#17120f] text-[#f8eee8] rotate-45" : ""
+                      }`}
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                  </div>
+                </div>
+
+                {/* Smooth CSS Grid Expand */}
+                <div className="faq-body" data-open={isActive}>
+                  <div>
+                    <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 px-6 pb-7 sm:px-8 pt-2 border-t-2 border-[#17120f]/10">
+                      <p className="lg:col-span-5 text-[15px] leading-[1.65] text-[#4e423b] pt-4">
+                        {service.description}
+                      </p>
+
+                      <ul className="lg:col-span-4 flex flex-col gap-2 pt-4">
+                        {service.highlights.map((h) => (
+                          <li
+                            key={h}
+                            className="flex items-start gap-2.5 text-[13.5px] font-semibold text-[#17120f]"
                           >
-                            {service.ctaLabel}
-                            <ArrowUpRight className="h-4 w-4" />
-                          </a>
-                        </div>
+                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#ff5400]" />
+                            <span>{h}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <div className="lg:col-span-3 flex items-end lg:justify-end pt-4">
+                        <a
+                          href={service.ctaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={(e) => e.stopPropagation()}
+                          className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-5 py-3 text-[13px] font-bold text-[#fffaf6] border-2 border-[#17120f]"
+                        >
+                          {service.ctaLabel}
+                          <ArrowUpRight className="h-4 w-4" />
+                        </a>
                       </div>
                     </div>
                   </div>
                 </div>
-              </Reveal>
+              </div>
             );
           })}
         </div>
