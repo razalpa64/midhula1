@@ -140,7 +140,7 @@ export function App() {
       {/* GPU-only scaleX scroll progress hairline */}
       <div
         ref={progressBarRef}
-        className="fixed top-0 left-0 z-[70] h-[3px] w-full origin-left bg-[#ff5400] will-change-transform"
+        className="fixed top-0 left-0 z-[70] h-[3px] w-full origin-left bg-[#0e8c88] will-change-transform"
         style={{ transform: "scaleX(0)" }}
         aria-hidden="true"
       />
@@ -198,7 +198,7 @@ export function App() {
             : "opacity-0 translate-y-4 pointer-events-none"
         }`}
       >
-        <div className="flex items-center gap-3 rounded-full border-2 border-[#17120f] bg-[#17120f] px-5 py-2.5 text-[12.5px] font-bold text-[#f8eee8] shadow-[4px_4px_0_#ff5400]">
+        <div className="flex items-center gap-3 rounded-full border-2 border-[#17120f] bg-[#17120f] px-5 py-2.5 text-[12.5px] font-bold text-[#f8eee8] shadow-[4px_4px_0_#0e8c88]">
           <span>{toast}</span>
           {bag.length > 0 && (
             <button
@@ -207,7 +207,7 @@ export function App() {
                 setToast(null);
                 setBagOpen(true);
               }}
-              className="rounded-full bg-[#ff5400] px-2.5 py-0.5 text-[11px] font-bold text-[#fffaf6] cursor-pointer hover:bg-[#fffaf6] hover:text-[#17120f] transition-colors"
+              className="rounded-full bg-[#0e8c88] px-2.5 py-0.5 text-[11px] font-bold text-[#fffaf6] cursor-pointer hover:bg-[#fffaf6] hover:text-[#17120f] transition-colors"
             >
               View ({bagCount})
             </button>

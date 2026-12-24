@@ -7,9 +7,9 @@
   --color-ink: #17120f;
   --color-ink-soft: #4e423b;
   --color-ink-muted: #7f6f65;
-  --color-orange: #ff5400;
-  --color-orange-dark: #e24900;
-  --color-orange-soft: #ffdfd0;
+  --color-orange: #0e8c88; /* aquatic teal accent */
+  --color-orange-dark: #0a6f6b;
+  --color-orange-soft: #cdeeea;
 
   --font-display: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
@@ -34,7 +34,7 @@
   }
 
   ::selection {
-    background-color: #ff5400;
+    background-color: #0e8c88;
     color: #f8eee8;
   }
 }
@@ -104,7 +104,7 @@ html.lenis body {
   background-color: #17120f;
 }
 .pill-ink-bg::before {
-  background-color: #ff5400;
+  background-color: #0e8c88;
 }
 
 .curtain-alt {

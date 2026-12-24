@@ -11,13 +11,13 @@ export function OriginStorySection() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16 items-center">
           <div className="lg:col-span-6">
-            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400] -rotate-1">
+            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88] -rotate-1">
               Our Story
             </span>
             <h2 className="mt-5 font-display text-[clamp(2rem,3.6vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.03em]">
               Named with{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   love
                 </span>
                 <DrawUnderline className="absolute -bottom-1 left-0 w-full h-3.5" />
@@ -33,7 +33,7 @@ export function OriginStorySection() {
                 href={BRAND_INFO.founderInstagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-mono-meta text-[12px] font-semibold text-[#ff5400] hover:underline"
+                className="font-mono-meta text-[12px] font-semibold text-[#0e8c88] hover:underline"
               >
                 {BRAND_INFO.founderHandle}
               </a>
@@ -50,7 +50,7 @@ export function OriginStorySection() {
           </div>
 
           <div className="lg:col-span-6 flex justify-center">
-            <div className="relative w-full max-w-[540px] rounded-[30px] bg-[#fffaf6] p-3 pb-16 border-[3px] border-[#17120f] shadow-[8px_8px_0_#ff5400] rotate-2 hover:rotate-0 transition-transform duration-500">
+            <div className="relative w-full max-w-[540px] rounded-[30px] bg-[#fffaf6] p-3 pb-16 border-[3px] border-[#17120f] shadow-[8px_8px_0_#0e8c88] rotate-2 hover:rotate-0 transition-transform duration-500">
               <div className="overflow-hidden rounded-[22px] aspect-[4/3] border-2 border-[#17120f]/12">
                 <img
                   src="/images/generated/hero-studio-farm.jpg"
@@ -62,14 +62,14 @@ export function OriginStorySection() {
               </div>
               <div className="absolute bottom-3.5 left-5 right-5 flex items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-1.5 font-display text-[14px] font-extrabold text-[#17120f]">
-                  <MapPin className="h-4 w-4 text-[#ff5400]" />
+                  <MapPin className="h-4 w-4 text-[#0e8c88]" />
                   Nooluvally, Thrissur – 680684
                 </div>
                 <a
                   href={BRAND_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-full bg-[#17120f] px-3.5 py-1.5 font-mono-meta text-[11px] font-bold text-[#f8eee8] hover:bg-[#ff5400] transition-colors"
+                  className="inline-flex items-center gap-1 rounded-full bg-[#17120f] px-3.5 py-1.5 font-mono-meta text-[11px] font-bold text-[#f8eee8] hover:bg-[#0e8c88] transition-colors"
                 >
                   Open Maps
                   <ArrowUpRight className="h-3 w-3" />

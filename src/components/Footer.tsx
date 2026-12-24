@@ -48,12 +48,12 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 pb-20">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div>
-            <span className="font-mono-meta text-[11px] font-semibold uppercase tracking-[0.18em] text-[#ff5400]">
+            <span className="font-mono-meta text-[11px] font-semibold uppercase tracking-[0.18em] text-[#0e8c88]">
               Fresh from the ponds
             </span>
             <h2 className="mt-2 font-display text-3xl sm:text-4xl font-extrabold tracking-[-0.035em]">
               Community{" "}
-              <span className="font-serif-editorial italic font-normal text-[#ff5400]">Highlights</span>
+              <span className="font-serif-editorial italic font-normal text-[#0e8c88]">Highlights</span>
             </h2>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -61,7 +61,7 @@ export function Footer() {
               href={BRAND_INFO.social.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="sticker-pill rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-2 text-[12px] font-bold hover:bg-[#ff5400] hover:text-[#fffaf6] hover:border-[#ff5400] transition-colors"
+              className="sticker-pill rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-2 text-[12px] font-bold hover:bg-[#0e8c88] hover:text-[#fffaf6] hover:border-[#0e8c88] transition-colors"
             >
               Instagram · {BRAND_INFO.social.instagram.followers}
             </a>
@@ -69,7 +69,7 @@ export function Footer() {
               href={BRAND_INFO.social.facebook.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="sticker-pill rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-2 text-[12px] font-bold hover:bg-[#ff5400] hover:text-[#fffaf6] hover:border-[#ff5400] transition-colors"
+              className="sticker-pill rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-2 text-[12px] font-bold hover:bg-[#0e8c88] hover:text-[#fffaf6] hover:border-[#0e8c88] transition-colors"
             >
               Facebook · {BRAND_INFO.social.facebook.followers}
             </a>
@@ -94,10 +94,10 @@ export function Footer() {
                 />
               </div>
               <div className="p-5 flex flex-1 flex-col">
-                <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-[0.14em] text-[#ff5400]">
+                <span className="font-mono-meta text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88]">
                   {post.platform}
                 </span>
-                <h3 className="mt-1.5 font-display text-[16px] font-extrabold leading-snug group-hover:text-[#ff5400] transition-colors">
+                <h3 className="mt-1.5 font-display text-[16px] font-extrabold leading-snug group-hover:text-[#0e8c88] transition-colors">
                   {post.title}
                 </h3>
                 <span className="mt-auto pt-4 inline-flex items-center gap-1 text-[12px] font-bold">
@@ -111,7 +111,7 @@ export function Footer() {
       </div>
 
       {/* Rounded Willpower Orange CTA */}
-      <div className="mx-2 sm:mx-4 rounded-[36px] sm:rounded-[52px] bg-[#ff5400] text-[#fffaf6] px-6 py-16 sm:px-14 sm:py-24 shadow-[0_24px_60px_rgba(255,84,0,0.2)]">
+      <div className="mx-2 sm:mx-4 rounded-[36px] sm:rounded-[52px] bg-[#0e8c88] text-[#fffaf6] px-6 py-16 sm:px-14 sm:py-24 shadow-[0_24px_60px_rgba(14,140,136,0.2)]">
         <div className="mx-auto max-w-[1320px] flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-[740px]">
             <span className="inline-block rounded-full bg-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#f8eee8] -rotate-1 mb-5">
@@ -152,7 +152,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8 pt-16 pb-10">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-3 pb-12 border-b-2 border-[#17120f]/12">
           <div>
-            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400]">
+            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88]">
               <MapPin className="h-3.5 w-3.5" />
               Visit Us
             </div>
@@ -161,7 +161,7 @@ export function Footer() {
               href={BRAND_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 inline-flex items-center gap-1 text-[13px] font-bold text-[#17120f] underline decoration-[#ff5400] decoration-2 underline-offset-4 hover:text-[#ff5400]"
+              className="mt-2 inline-flex items-center gap-1 text-[13px] font-bold text-[#17120f] underline decoration-[#0e8c88] decoration-2 underline-offset-4 hover:text-[#0e8c88]"
             >
               Open Google Maps
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -169,32 +169,32 @@ export function Footer() {
           </div>
 
           <div>
-            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400]">
+            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88]">
               <Phone className="h-3.5 w-3.5" />
               Call or WhatsApp
             </div>
             <div className="mt-2.5 flex flex-col gap-1 font-display text-[17px] font-bold">
-              <a href={BRAND_INFO.primaryPhoneHref} className="hover:text-[#ff5400] transition-colors">
+              <a href={BRAND_INFO.primaryPhoneHref} className="hover:text-[#0e8c88] transition-colors">
                 {BRAND_INFO.primaryPhoneDisplay}
               </a>
-              <a href={BRAND_INFO.secondaryPhoneHref} className="text-[#4e423b] hover:text-[#ff5400] transition-colors">
+              <a href={BRAND_INFO.secondaryPhoneHref} className="text-[#4e423b] hover:text-[#0e8c88] transition-colors">
                 {BRAND_INFO.secondaryPhoneDisplay}
               </a>
             </div>
           </div>
 
           <div>
-            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400]">
+            <div className="flex items-center gap-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88]">
               <Mail className="h-3.5 w-3.5" />
               Write & Follow
             </div>
-            <a href={BRAND_INFO.emailHref} className="mt-2.5 block font-display text-[17px] font-bold hover:text-[#ff5400] transition-colors">
+            <a href={BRAND_INFO.emailHref} className="mt-2.5 block font-display text-[17px] font-bold hover:text-[#0e8c88] transition-colors">
               {BRAND_INFO.email}
             </a>
             <div className="mt-2.5 flex flex-wrap gap-4 text-[13px] font-semibold text-[#4e423b]">
-              <a href={BRAND_INFO.social.youtube.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#ff5400]">YouTube</a>
-              <a href={BRAND_INFO.social.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#ff5400]">Instagram</a>
-              <a href={BRAND_INFO.social.facebook.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#ff5400]">Facebook</a>
+              <a href={BRAND_INFO.social.youtube.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0e8c88]">YouTube</a>
+              <a href={BRAND_INFO.social.instagram.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0e8c88]">Instagram</a>
+              <a href={BRAND_INFO.social.facebook.url} target="_blank" rel="noopener noreferrer" className="hover:text-[#0e8c88]">Facebook</a>
             </div>
           </div>
         </div>
@@ -205,12 +205,12 @@ export function Footer() {
               <span
                 key={`${char}-${idx}`}
                 onMouseEnter={bounceLetter}
-                className="bounce-char inline-block font-display text-[clamp(3.6rem,15.5vw,13.5rem)] font-extrabold leading-[0.84] tracking-[-0.055em] cursor-pointer text-[#17120f] hover:text-[#ff5400] transition-colors"
+                className="bounce-char inline-block font-display text-[clamp(3.6rem,15.5vw,13.5rem)] font-extrabold leading-[0.84] tracking-[-0.055em] cursor-pointer text-[#17120f] hover:text-[#0e8c88] transition-colors"
               >
                 {char}
               </span>
             ))}
-            <span className="bounce-char inline-block font-display text-[clamp(3.6rem,15.5vw,13.5rem)] font-extrabold leading-[0.84] text-[#ff5400]">
+            <span className="bounce-char inline-block font-display text-[clamp(3.6rem,15.5vw,13.5rem)] font-extrabold leading-[0.84] text-[#0e8c88]">
               .
             </span>
           </div>

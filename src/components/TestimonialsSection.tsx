@@ -29,7 +29,7 @@ const COMMUNITY_VOICES: ReviewHighlight[] = [
       "Growing Moina live food naturally using papaya leaf changed how hobbyists across Kerala feed guppy and betta fry — simple, affordable, and genuinely high-protein.",
     source: "Live Culture Series",
     channel: "185K+ Community Views",
-    bg: "bg-[#ff5400] text-[#fffaf6]",
+    bg: "bg-[#0e8c88] text-[#fffaf6]",
   },
   {
     id: "direct-support",
@@ -57,13 +57,13 @@ export function TestimonialsSection() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-12">
           <div>
-            <span className="inline-block rounded-full bg-[#ffdfd0] border-2 border-[#17120f]/12 px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff5400] -rotate-1">
+            <span className="inline-block rounded-full bg-[#cdeeea] border-2 border-[#17120f]/12 px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e8c88] -rotate-1">
               Why 91.6K+ Follow Us
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.1rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
               Built on{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   real trust
                 </span>
                 <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
@@ -75,7 +75,7 @@ export function TestimonialsSection() {
             <button
               type="button"
               onClick={prev}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#fffaf6] text-[#17120f] hover:bg-[#ff5400] hover:text-[#fffaf6] transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#fffaf6] text-[#17120f] hover:bg-[#0e8c88] hover:text-[#fffaf6] transition-colors cursor-pointer"
               aria-label="Previous highlight"
             >
               <ArrowLeft className="h-4 w-4" />
@@ -83,7 +83,7 @@ export function TestimonialsSection() {
             <button
               type="button"
               onClick={next}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#17120f] text-[#f8eee8] hover:bg-[#ff5400] transition-colors cursor-pointer"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#17120f] text-[#f8eee8] hover:bg-[#0e8c88] transition-colors cursor-pointer"
               aria-label="Next highlight"
             >
               <ArrowRight className="h-4 w-4" />

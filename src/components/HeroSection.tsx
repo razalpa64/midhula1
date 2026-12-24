@@ -70,7 +70,7 @@ function InteractiveBettaMascot() {
         position:absolute; left:50%; top:42%; width:${size}px; height:${size}px;
         border-radius:999px; pointer-events:none; z-index:30;
         border:2px solid #17120f;
-        background:${i % 2 === 0 ? "#ff5400" : "#fffaf6"};
+        background:${i % 2 === 0 ? "#0e8c88" : "#fffaf6"};
       `;
       btn.appendChild(b);
       gsap.to(b, {
@@ -103,7 +103,7 @@ function InteractiveBettaMascot() {
         {/* Sweeping Halfmoon Tail Fan */}
         <path
           d="M110 56C128 24 162 18 168 56C162 94 128 88 110 56Z"
-          fill="#ff5400"
+          fill="#0e8c88"
           stroke="#17120f"
           strokeWidth="3.5"
           strokeLinejoin="round"
@@ -116,7 +116,7 @@ function InteractiveBettaMascot() {
         {/* Dorsal Fin */}
         <path
           d="M62 36C72 10 104 8 116 36"
-          fill="#ffdfd0"
+          fill="#cdeeea"
           stroke="#17120f"
           strokeWidth="3.5"
           strokeLinecap="round"
@@ -125,7 +125,7 @@ function InteractiveBettaMascot() {
         {/* Ventral Flowing Fin */}
         <path
           d="M68 74C76 96 102 102 114 78"
-          fill="#ffdfd0"
+          fill="#cdeeea"
           stroke="#17120f"
           strokeWidth="3.5"
           strokeLinecap="round"
@@ -141,7 +141,7 @@ function InteractiveBettaMascot() {
           strokeLinejoin="round"
         />
         {/* Cheek Blush */}
-        <circle cx="48" cy="64" r="5" fill="#ff5400" opacity="0.28" />
+        <circle cx="48" cy="64" r="5" fill="#0e8c88" opacity="0.28" />
         {/* Expressive Eye */}
         <circle cx="46" cy="52" r="5.2" fill="#17120f" />
         <circle cx="47.8" cy="50.2" r="1.8" fill="#fffaf6" />
@@ -155,14 +155,14 @@ function InteractiveBettaMascot() {
         {/* Pectoral Fin */}
         <path
           d="M64 60C74 58 80 65 73 72"
-          fill="#ff5400"
+          fill="#0e8c88"
           stroke="#17120f"
           strokeWidth="2.5"
           strokeLinecap="round"
         />
         {/* Cute floating bubble */}
         <circle cx="10" cy="40" r="4.5" fill="#fffaf6" stroke="#17120f" strokeWidth="2.5" />
-        <circle cx="18" cy="24" r="3" fill="#ff5400" stroke="#17120f" strokeWidth="2" />
+        <circle cx="18" cy="24" r="3" fill="#0e8c88" stroke="#17120f" strokeWidth="2" />
       </svg>
     </button>
   );
@@ -227,8 +227,8 @@ export function HeroSection({ ready, onSelectFish }: HeroSectionProps) {
       className="relative bg-[#f8eee8] text-[#17120f] pt-28 pb-16 sm:pt-32 sm:pb-24 overflow-hidden"
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8 flex flex-col items-center text-center">
-        <div className="t26-hero-el inline-flex items-center gap-2 rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#17120f] shadow-[3px_3px_0_#ff5400] -rotate-1">
-          <span className="h-2 w-2 rounded-full bg-[#ff5400]" />
+        <div className="t26-hero-el inline-flex items-center gap-2 rounded-full border-2 border-[#17120f] bg-[#fffaf6] px-4 py-1.5 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#17120f] shadow-[3px_3px_0_#0e8c88] -rotate-1">
+          <span className="h-2 w-2 rounded-full bg-[#0e8c88]" />
           Ornamental Fish Farm · Thrissur, Kerala
         </div>
 
@@ -239,12 +239,12 @@ export function HeroSection({ ready, onSelectFish }: HeroSectionProps) {
         <h1 className="t26-hero-el mt-2 font-display font-extrabold text-[clamp(2.65rem,6.8vw,6rem)] leading-[0.95] tracking-[-0.045em] text-[#17120f] max-w-[960px]">
           We breed fish with{" "}
           <span className="relative inline-block">
-            <span className="font-serif-editorial italic font-normal text-[#ff5400] tracking-[-0.01em] px-1">
+            <span className="font-serif-editorial italic font-normal text-[#0e8c88] tracking-[-0.01em] px-1">
               care,
             </span>
             <DrawCircle
               className="absolute -inset-x-3 -inset-y-1.5 w-[calc(100%+24px)] h-[calc(100%+12px)] opacity-90"
-              color="#ff5400"
+              color="#0e8c88"
               delay={0.5}
             />
           </span>{" "}
@@ -273,7 +273,7 @@ export function HeroSection({ ready, onSelectFish }: HeroSectionProps) {
               href={BRAND_INFO.defaultWhatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-7 py-3.5 text-[14px] font-bold text-[#fffaf6] border-2 border-[#ff5400]"
+              className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#0e8c88] px-7 py-3.5 text-[14px] font-bold text-[#fffaf6] border-2 border-[#0e8c88]"
             >
               Say hi on WhatsApp
               <ArrowUpRight className="h-4 w-4" />
@@ -293,7 +293,7 @@ export function HeroSection({ ready, onSelectFish }: HeroSectionProps) {
                 data-shift={slot.shift}
                 onClick={() => onSelectFish?.(fish)}
                 data-cursor="VIEW"
-                className={`t26-mini-card sticker-pill group rounded-[20px] bg-[#fffaf6] p-2 pb-3 border-2 border-[#17120f] shadow-[4px_4px_0_#17120f] hover:shadow-[6px_6px_0_#ff5400] text-left cursor-pointer ${slot.tilt}`}
+                className={`t26-mini-card sticker-pill group rounded-[20px] bg-[#fffaf6] p-2 pb-3 border-2 border-[#17120f] shadow-[4px_4px_0_#17120f] hover:shadow-[6px_6px_0_#0e8c88] text-left cursor-pointer ${slot.tilt}`}
               >
                 <div className="aspect-[4/3] w-full overflow-hidden rounded-[13px] bg-[#17120f]">
                   <img
@@ -306,7 +306,7 @@ export function HeroSection({ ready, onSelectFish }: HeroSectionProps) {
                   <span className="font-display text-[12px] sm:text-[13px] font-extrabold text-[#17120f] truncate">
                     {slot.label}
                   </span>
-                  <span className="font-mono-meta text-[10px] font-bold text-[#ff5400] shrink-0">
+                  <span className="font-mono-meta text-[10px] font-bold text-[#0e8c88] shrink-0">
                     ↗
                   </span>
                 </div>

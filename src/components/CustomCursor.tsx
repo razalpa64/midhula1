@@ -59,7 +59,7 @@ export function CustomCursor() {
       ref={pillRef}
       aria-hidden="true"
       style={{ opacity: 0, transform: "translate(-50%, -50%) scale(0.55)" }}
-      className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center rounded-full border-2 border-[#17120f] bg-[#ff5400] px-3.5 py-1.5 font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#fffaf6] shadow-[3px_3px_0_#17120f] transition-[opacity,transform] duration-150 will-change-transform"
+      className="pointer-events-none fixed top-0 left-0 z-[120] hidden md:flex items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] px-3.5 py-1.5 font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#fffaf6] shadow-[3px_3px_0_#17120f] transition-[opacity,transform] duration-150 will-change-transform"
     />
   );
 }

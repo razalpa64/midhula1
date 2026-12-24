@@ -58,7 +58,7 @@ export function ScrollProgressPill() {
       data-cursor="TOP ↑"
       aria-label="Scroll back to top"
       style={{ opacity: 0, transform: "scale(0.75)", pointerEvents: "none" }}
-      className="fixed bottom-6 right-5 sm:right-7 z-[85] inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#fffaf6] text-[#17120f] border-2 border-[#17120f] shadow-[4px_4px_0_#ff5400] cursor-pointer transition-[opacity,transform,background-color,color] duration-250 hover:bg-[#17120f] hover:text-[#f8eee8]"
+      className="fixed bottom-6 right-5 sm:right-7 z-[85] inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#fffaf6] text-[#17120f] border-2 border-[#17120f] shadow-[4px_4px_0_#0e8c88] cursor-pointer transition-[opacity,transform,background-color,color] duration-250 hover:bg-[#17120f] hover:text-[#f8eee8]"
     >
       <svg
         className="absolute inset-0 -rotate-90 w-full h-full pointer-events-none"
@@ -71,7 +71,7 @@ export function ScrollProgressPill() {
           cy="24"
           r={19}
           fill="none"
-          stroke="#ff5400"
+          stroke="#0e8c88"
           strokeWidth="2.5"
           strokeLinecap="round"
         />

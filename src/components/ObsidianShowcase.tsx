@@ -95,7 +95,7 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
       key={fish.id}
       onClick={() => onSelectFish(fish)}
       data-cursor="CARE SHEET"
-      className={`group shrink-0 snap-start w-[82vw] sm:w-[430px] lg:w-[470px] overflow-hidden rounded-[30px] bg-[#f8eee8] text-[#17120f] border-2 border-[#f8eee8] shadow-[6px_6px_0_#ff5400] cursor-pointer transition-all duration-500 hover:rotate-0 hover:-translate-y-2 ${
+      className={`group shrink-0 snap-start w-[82vw] sm:w-[430px] lg:w-[470px] overflow-hidden rounded-[30px] bg-[#f8eee8] text-[#17120f] border-2 border-[#f8eee8] shadow-[6px_6px_0_#0e8c88] cursor-pointer transition-all duration-500 hover:rotate-0 hover:-translate-y-2 ${
         tilts[idx % tilts.length]
       }`}
     >
@@ -108,10 +108,10 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
           draggable={false}
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-107"
         />
-        <span className="absolute top-4 left-4 rounded-full bg-[#ff5400] px-3 py-1 font-mono-meta text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fffaf6]">
+        <span className="absolute top-4 left-4 rounded-full bg-[#0e8c88] px-3 py-1 font-mono-meta text-[10px] font-semibold uppercase tracking-[0.12em] text-[#fffaf6]">
           0{idx + 1} · {fish.category}
         </span>
-        <span className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f8eee8] border-2 border-[#17120f] text-[#17120f] transition-all duration-300 group-hover:bg-[#ff5400] group-hover:text-[#fffaf6] group-hover:rotate-45">
+        <span className="absolute top-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-[#f8eee8] border-2 border-[#17120f] text-[#17120f] transition-all duration-300 group-hover:bg-[#0e8c88] group-hover:text-[#fffaf6] group-hover:rotate-45">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </div>
@@ -120,7 +120,7 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
         <div className="font-mono-meta text-[11px] italic text-[#7f6f65]">
           {fish.scientificName}
         </div>
-        <h3 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] group-hover:text-[#ff5400] transition-colors">
+        <h3 className="mt-1 font-display text-2xl font-extrabold tracking-[-0.03em] group-hover:text-[#0e8c88] transition-colors">
           {fish.name}
         </h3>
         <p className="mt-2 text-[14px] leading-[1.55] text-[#4e423b] line-clamp-2">
@@ -128,7 +128,7 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
         </p>
         <div className="mt-5 flex items-center justify-between pt-3 border-t-2 border-[#17120f]/10 font-mono-meta text-[11px] font-semibold">
           <span>{fish.careSheet.temperature}</span>
-          <span className="text-[#ff5400]">Open Care Sheet →</span>
+          <span className="text-[#0e8c88]">Open Care Sheet →</span>
         </div>
       </div>
     </article>
@@ -143,13 +143,13 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
       <div className="mx-auto w-full max-w-[1400px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between mb-10">
           <div>
-            <span className="inline-block rounded-full bg-[#ff5400] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fffaf6] -rotate-2">
+            <span className="inline-block rounded-full bg-[#0e8c88] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#fffaf6] -rotate-2">
               Selected Strains
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
               Meet our{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   showstoppers
                 </span>
                 <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
@@ -215,7 +215,7 @@ export function ObsidianShowcase({ onSelectFish }: ObsidianShowcaseProps) {
         <div className="relative h-[3px] flex-1 bg-[#f8eee8]/14 rounded-full overflow-hidden">
           <div
             ref={progressBarRef}
-            className="h-full w-full origin-left bg-[#ff5400] transition-transform duration-150"
+            className="h-full w-full origin-left bg-[#0e8c88] transition-transform duration-150"
             style={{
               transform: `scaleX(${(activeIndex + 1) / featured.length})`,
             }}
