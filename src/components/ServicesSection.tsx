@@ -34,7 +34,7 @@ const SERVICES: ServiceItem[] = [
       "Hello Midhula Farm Hut, I would like to know which ornamental fish batches are currently available."
     ),
     icon: Fish,
-    accentBg: "bg-[#ffdfd0]",
+    accentBg: "bg-[#cdeeea]",
   },
   {
     id: "feeds",
@@ -72,7 +72,7 @@ const SERVICES: ServiceItem[] = [
       "Hello Midhula Farm Hut, could you confirm live fish courier availability and dispatch days to my PIN code?"
     ),
     icon: PackageCheck,
-    accentBg: "bg-[#ff5400] text-[#fffaf6]",
+    accentBg: "bg-[#0e8c88] text-[#fffaf6]",
   },
   {
     id: "guidance",
@@ -104,13 +104,13 @@ export function ServicesSection() {
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-14">
           <div className="max-w-[700px]">
-            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#ff5400] -rotate-1">
+            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.14em] text-[#0e8c88] -rotate-1">
               What We Do
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
               More than fish —{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   the whole setup.
                 </span>
                 <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
@@ -135,19 +135,19 @@ export function ServicesSection() {
                 onClick={() => setActiveId(service.id)}
                 className={`rounded-[26px] border-2 border-[#17120f] transition-all duration-300 cursor-pointer ${
                   isActive
-                    ? "bg-[#fffaf6] shadow-[6px_6px_0_#ff5400]"
+                    ? "bg-[#fffaf6] shadow-[6px_6px_0_#0e8c88]"
                     : "bg-[#f8eee8]/80 hover:bg-[#fffaf6] shadow-[3px_3px_0_#17120f]"
                 }`}
               >
                 <div className="flex flex-col gap-4 px-6 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-8">
                   <div className="flex items-center gap-4 sm:gap-6">
-                    <span className="font-mono-meta text-[13px] font-bold text-[#ff5400]">
+                    <span className="font-mono-meta text-[13px] font-bold text-[#0e8c88]">
                       {service.number}
                     </span>
                     <span
                       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] ${
                         isActive
-                          ? "bg-[#ff5400] text-[#fffaf6]"
+                          ? "bg-[#0e8c88] text-[#fffaf6]"
                           : "bg-[#f8eee8] text-[#17120f]"
                       } transition-colors`}
                     >
@@ -186,7 +186,7 @@ export function ServicesSection() {
                             key={h}
                             className="flex items-start gap-2.5 text-[13.5px] font-semibold text-[#17120f]"
                           >
-                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#ff5400]" />
+                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#0e8c88]" />
                             <span>{h}</span>
                           </li>
                         ))}
@@ -198,7 +198,7 @@ export function ServicesSection() {
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={(e) => e.stopPropagation()}
-                          className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#ff5400] px-5 py-3 text-[13px] font-bold text-[#fffaf6] border-2 border-[#17120f]"
+                          className="pill-bounce pill-orange-bg inline-flex items-center gap-2 rounded-full bg-[#0e8c88] px-5 py-3 text-[13px] font-bold text-[#fffaf6] border-2 border-[#17120f]"
                         >
                           {service.ctaLabel}
                           <ArrowUpRight className="h-4 w-4" />

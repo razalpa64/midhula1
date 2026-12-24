@@ -35,7 +35,7 @@ export function CareSheetModal({
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-[920px] overflow-y-auto rounded-[28px] bg-[#f8eee8] text-[#17120f] shadow-[8px_8px_0_#ff5400] border-[3px] border-[#17120f] grid grid-cols-1 md:grid-cols-12"
+        className="relative max-h-[90vh] w-full max-w-[920px] overflow-y-auto rounded-[28px] bg-[#f8eee8] text-[#17120f] shadow-[8px_8px_0_#0e8c88] border-[3px] border-[#17120f] grid grid-cols-1 md:grid-cols-12"
         onClick={(e) => e.stopPropagation()}
         data-lenis-prevent
       >
@@ -55,7 +55,7 @@ export function CareSheetModal({
             className="h-full w-full object-cover"
           />
           <div className="absolute bottom-4 left-4 right-4">
-            <span className="inline-block rounded-full bg-[#ff5400] border border-[#17120f] px-3 py-1 font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#fffaf6]">
+            <span className="inline-block rounded-full bg-[#0e8c88] border border-[#17120f] px-3 py-1 font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#fffaf6]">
               {fish.index} · {fish.category}
             </span>
           </div>
@@ -89,7 +89,7 @@ export function CareSheetModal({
           </dl>
 
           <div className="mt-4 rounded-[16px] bg-[#fffaf6] border-2 border-[#17120f]/14 p-3.5 text-[12.5px] leading-[1.55] text-[#4e423b]">
-            <strong className="text-[#ff5400]">Farm tip:</strong>{" "}
+            <strong className="text-[#0e8c88]">Farm tip:</strong>{" "}
             {fish.careSheet.tip}
           </div>
 
@@ -109,7 +109,7 @@ export function CareSheetModal({
               href={buildWhatsAppUrl(buildFishEnquiryMessage(fish.name))}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#ff5400] border-2 border-[#17120f] px-5 py-3 text-[13px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0e8c88] border-2 border-[#17120f] px-5 py-3 text-[13px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors"
             >
               WhatsApp Enquiry
               <ArrowUpRight className="h-4 w-4" />
@@ -214,7 +214,7 @@ export function EnquiryBagDrawer({
                       <button
                         type="button"
                         onClick={() => onUpdateQty(fish.id, -1)}
-                        className="p-1 cursor-pointer hover:text-[#ff5400]"
+                        className="p-1 cursor-pointer hover:text-[#0e8c88]"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="h-3 w-3" />
@@ -225,7 +225,7 @@ export function EnquiryBagDrawer({
                       <button
                         type="button"
                         onClick={() => onUpdateQty(fish.id, 1)}
-                        className="p-1 cursor-pointer hover:text-[#ff5400]"
+                        className="p-1 cursor-pointer hover:text-[#0e8c88]"
                         aria-label="Increase quantity"
                       >
                         <Plus className="h-3 w-3" />
@@ -235,7 +235,7 @@ export function EnquiryBagDrawer({
                   <button
                     type="button"
                     onClick={() => onRemove(fish.id)}
-                    className="p-2 text-[#7f6f65] hover:text-[#ff5400] cursor-pointer"
+                    className="p-2 text-[#7f6f65] hover:text-[#0e8c88] cursor-pointer"
                     aria-label={`Remove ${fish.name}`}
                   >
                     <Trash2 className="h-4 w-4" />
@@ -252,7 +252,7 @@ export function EnquiryBagDrawer({
               href={buildWhatsAppUrl(combinedMessage)}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center justify-center gap-2 rounded-full bg-[#ff5400] border-2 border-[#17120f] py-4 text-[13.5px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors shadow-[4px_4px_0_#17120f]"
+              className="flex items-center justify-center gap-2 rounded-full bg-[#0e8c88] border-2 border-[#17120f] py-4 text-[13.5px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors shadow-[4px_4px_0_#17120f]"
             >
               Send Combined Enquiry on WhatsApp
               <ArrowUpRight className="h-4 w-4" />
@@ -290,7 +290,7 @@ export function VideoModal({ guide, onClose }: VideoModalProps) {
       >
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#f8eee8]/15 text-[#f8eee8]">
           <div className="min-w-0 pr-4">
-            <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#ff5400]">
+            <span className="font-mono-meta text-[10px] uppercase tracking-[0.16em] text-[#0e8c88]">
               {guide.topic} · {guide.viewsLabel}
             </span>
             <h3 className="font-display text-base sm:text-lg font-bold truncate">
@@ -300,7 +300,7 @@ export function VideoModal({ guide, onClose }: VideoModalProps) {
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#f8eee8]/25 hover:bg-[#ff5400] hover:border-[#ff5400] transition-colors cursor-pointer"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#f8eee8]/25 hover:bg-[#0e8c88] hover:border-[#0e8c88] transition-colors cursor-pointer"
             aria-label="Close video"
           >
             <X className="h-4 w-4" />

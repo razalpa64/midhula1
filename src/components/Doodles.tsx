@@ -10,7 +10,7 @@ gsap.registerPlugin(ScrollTrigger);
  */
 export function DrawCircle({
   className = "",
-  color = "#ff5400",
+  color = "#0e8c88",
   delay = 0.55,
 }: {
   className?: string;
@@ -62,7 +62,7 @@ export function DrawCircle({
  */
 export function DrawUnderline({
   className = "",
-  color = "#ff5400",
+  color = "#0e8c88",
 }: {
   className?: string;
   color?: string;
@@ -146,7 +146,7 @@ export function FishDoodle({ className = "" }: { className?: string }) {
       {/* Body */}
       <path
         d="M16 52C38 22 86 18 118 48C86 78 38 78 16 52Z"
-        stroke="#ff5400"
+        stroke="#0e8c88"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -154,7 +154,7 @@ export function FishDoodle({ className = "" }: { className?: string }) {
       {/* Tail fan */}
       <path
         d="M118 48L158 24C149 42 150 56 162 74L118 48Z"
-        stroke="#ff5400"
+        stroke="#0e8c88"
         strokeWidth="3.5"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -169,7 +169,7 @@ export function FishDoodle({ className = "" }: { className?: string }) {
       {/* Eye */}
       <circle cx="42" cy="48" r="4" stroke="#17120f" strokeWidth="3" />
       {/* Little bubbles */}
-      <circle cx="10" cy="36" r="3" stroke="#ff5400" strokeWidth="2.5" />
+      <circle cx="10" cy="36" r="3" stroke="#0e8c88" strokeWidth="2.5" />
       <circle cx="18" cy="20" r="2.2" stroke="#17120f" strokeWidth="2.2" />
     </svg>
   );
@@ -188,13 +188,13 @@ export function ArrowDoodle({ className = "" }: { className?: string }) {
     >
       <path
         d="M6 10C26 8 44 18 62 42"
-        stroke="#ff5400"
+        stroke="#0e8c88"
         strokeWidth="3.2"
         strokeLinecap="round"
       />
       <path
         d="M50 41L64 44L63 29"
-        stroke="#ff5400"
+        stroke="#0e8c88"
         strokeWidth="3.2"
         strokeLinecap="round"
         strokeLinejoin="round"

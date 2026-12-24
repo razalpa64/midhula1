@@ -5,7 +5,7 @@ export function MarqueeStrip() {
 
   return (
     <div
-      className="relative overflow-hidden bg-[#ff5400] py-4 text-[#fffaf6] select-none border-y-2 border-[#17120f]"
+      className="relative overflow-hidden bg-[#0e8c88] py-4 text-[#fffaf6] select-none border-y-2 border-[#17120f]"
       aria-label="Midhula Farm Hut highlights"
     >
       <div className="marquee-track items-center gap-10">

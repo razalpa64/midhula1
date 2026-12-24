@@ -51,13 +51,13 @@ export function IntroStatement() {
     <section ref={sectionRef} className="bg-[#f8eee8] py-20 sm:py-28 text-[#17120f]">
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="mx-auto max-w-[960px] text-center">
-          <span className="inline-block font-mono-meta text-[11px] font-semibold uppercase tracking-[0.2em] text-[#ff5400] mb-4">
+          <span className="inline-block font-mono-meta text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0e8c88] mb-4">
             A healthy obsession for the details
           </span>
           <h2 className="font-display text-[clamp(2rem,4.9vw,4.1rem)] font-extrabold leading-[1.06] tracking-[-0.035em]">
             We don&apos;t just ship fish. We raise{" "}
             <span className="relative inline-block">
-              <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+              <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                 thriving colonies
               </span>
               <DrawUnderline className="absolute -bottom-2 left-0 w-full h-5" />
@@ -76,7 +76,7 @@ export function IntroStatement() {
                 <span className="metric-counter" data-target={metric.value} data-decimals={metric.decimals ?? 0}>
                   0
                 </span>
-                <span className="text-[#ff5400]">{metric.suffix}</span>
+                <span className="text-[#0e8c88]">{metric.suffix}</span>
               </div>
               <div className="mt-5 font-display text-[15px] font-bold">{metric.label}</div>
               <div className="mt-1 font-mono-meta text-[11px] text-[#7f6f65]">{metric.sublabel}</div>

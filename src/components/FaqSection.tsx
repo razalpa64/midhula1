@@ -64,13 +64,13 @@ export function FaqSection() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
           {/* Sticky Left Heading + Quick Help Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff5400] -rotate-1">
+            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e8c88] -rotate-1">
               Got questions?
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.3rem,5vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
               Things you{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   might ask
                 </span>
                 <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
@@ -99,7 +99,7 @@ export function FaqSection() {
                     }}
                     className={`rounded-full px-4 py-2 text-[12px] font-bold border-2 transition-all cursor-pointer ${
                       active
-                        ? "bg-[#17120f] border-[#17120f] text-[#f8eee8] shadow-[3px_3px_0_#ff5400]"
+                        ? "bg-[#17120f] border-[#17120f] text-[#f8eee8] shadow-[3px_3px_0_#0e8c88]"
                         : "bg-[#fffaf6] border-[#17120f]/20 text-[#17120f] hover:border-[#17120f]"
                     }`}
                   >
@@ -122,7 +122,7 @@ export function FaqSection() {
                 href={BRAND_INFO.defaultWhatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#ff5400] border-2 border-[#17120f] px-5 py-2.5 text-[12.5px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors"
+                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0e8c88] border-2 border-[#17120f] px-5 py-2.5 text-[12.5px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors"
               >
                 Ask on WhatsApp
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -139,7 +139,7 @@ export function FaqSection() {
                   key={item.q}
                   className={`rounded-[22px] border-2 border-[#17120f] transition-all duration-300 ${
                     isOpen
-                      ? "bg-[#fffaf6] shadow-[5px_5px_0_#ff5400]"
+                      ? "bg-[#fffaf6] shadow-[5px_5px_0_#0e8c88]"
                       : "bg-[#f8eee8] hover:bg-[#fffaf6] shadow-[3px_3px_0_#17120f]"
                   }`}
                 >
@@ -150,7 +150,7 @@ export function FaqSection() {
                     aria-expanded={isOpen}
                   >
                     <div className="pr-2">
-                      <span className="font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#ff5400]">
+                      <span className="font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#0e8c88]">
                         {item.category}
                       </span>
                       <div className="mt-1 font-display text-[17px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#17120f]">
@@ -160,7 +160,7 @@ export function FaqSection() {
                     <span
                       className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] transition-all duration-300 ${
                         isOpen
-                          ? "bg-[#ff5400] text-[#fffaf6] rotate-45"
+                          ? "bg-[#0e8c88] text-[#fffaf6] rotate-45"
                           : "bg-[#fffaf6] text-[#17120f]"
                       }`}
                     >

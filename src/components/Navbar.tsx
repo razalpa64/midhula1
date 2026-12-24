@@ -45,7 +45,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
                 className="h-8 w-8 rounded-full object-cover transition-transform duration-500 group-hover:-rotate-12"
               />
               <span className="font-display text-[17px] font-extrabold tracking-[-0.03em] text-[#17120f]">
-                midhula<span className="text-[#ff5400]">.</span>
+                midhula<span className="text-[#0e8c88]">.</span>
               </span>
             </a>
 
@@ -54,7 +54,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="px-3.5 py-1.5 rounded-full text-[13.5px] font-semibold text-[#17120f]/80 hover:text-[#ff5400] hover:bg-[#ff5400]/8 transition-colors"
+                  className="px-3.5 py-1.5 rounded-full text-[13.5px] font-semibold text-[#17120f]/80 hover:text-[#0e8c88] hover:bg-[#0e8c88]/8 transition-colors"
                 >
                   {link.label}
                 </a>
@@ -65,14 +65,14 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
               <button
                 type="button"
                 onClick={onOpenBag}
-                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#17120f]/14 bg-[#fffaf6] px-3.5 py-1.5 text-[12.5px] font-bold text-[#17120f] hover:border-[#ff5400] transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#17120f]/14 bg-[#fffaf6] px-3.5 py-1.5 text-[12.5px] font-bold text-[#17120f] hover:border-[#0e8c88] transition-colors cursor-pointer"
                 aria-label="Open Enquiry Bag"
               >
                 <ShoppingBag className="h-3.5 w-3.5" />
                 <span className="hidden sm:inline">List</span>
                 <span
                   className={`inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[10px] font-mono-meta font-semibold ${
-                    bagCount > 0 ? "bg-[#ff5400] text-[#fffaf6]" : "bg-[#17120f]/10 text-[#17120f]"
+                    bagCount > 0 ? "bg-[#0e8c88] text-[#fffaf6]" : "bg-[#17120f]/10 text-[#17120f]"
                   }`}
                 >
                   {bagCount}
@@ -84,7 +84,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
                   href={BRAND_INFO.defaultWhatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex pill-bounce pill-orange-bg items-center rounded-full bg-[#ff5400] px-5 py-2 text-[13px] font-bold text-[#fffaf6]"
+                  className="hidden sm:inline-flex pill-bounce pill-orange-bg items-center rounded-full bg-[#0e8c88] px-5 py-2 text-[13px] font-bold text-[#fffaf6]"
                 >
                   Say hi!
                 </a>
@@ -104,7 +104,7 @@ export function Navbar({ bagCount, onOpenBag }: NavbarProps) {
       </header>
 
       <div
-        className={`fixed inset-0 z-[80] bg-[#ff5400] text-[#fffaf6] transition-all duration-500 ${
+        className={`fixed inset-0 z-[80] bg-[#0e8c88] text-[#fffaf6] transition-all duration-500 ${
           menuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
         }`}
       >

@@ -44,13 +44,13 @@ export function SpeciesCollection({
       <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between mb-10">
           <div>
-            <span className="inline-block rounded-full bg-[#ffdfd0] border-2 border-[#17120f]/12 px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#ff5400] -rotate-1">
+            <span className="inline-block rounded-full bg-[#cdeeea] border-2 border-[#17120f]/12 px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e8c88] -rotate-1">
               Curated Index
             </span>
             <h2 className="mt-4 font-display text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold leading-[0.96] tracking-[-0.04em]">
               Fish, Shrimp &{" "}
               <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
                   Live Feeds
                 </span>
                 <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
@@ -97,7 +97,7 @@ export function SpeciesCollection({
                 onClick={() => setCategory(cat)}
                 className={`rounded-full px-4 py-2 text-[12.5px] font-bold transition-all cursor-pointer border-2 ${
                   active
-                    ? "bg-[#ff5400] border-[#17120f] text-[#fffaf6] shadow-[3px_3px_0_#17120f]"
+                    ? "bg-[#0e8c88] border-[#17120f] text-[#fffaf6] shadow-[3px_3px_0_#17120f]"
                     : "border-[#17120f]/18 bg-[#fffaf6] text-[#17120f] hover:border-[#17120f]"
                 }`}
               >
@@ -114,7 +114,7 @@ export function SpeciesCollection({
               return (
                 <article
                   key={fish.id}
-                  className="group flex flex-col overflow-hidden rounded-[26px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[5px_5px_0_#17120f] hover:shadow-[7px_7px_0_#ff5400] hover:-translate-y-1 transition-all duration-300"
+                  className="group flex flex-col overflow-hidden rounded-[26px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[5px_5px_0_#17120f] hover:shadow-[7px_7px_0_#0e8c88] hover:-translate-y-1 transition-all duration-300"
                 >
                   <button
                     type="button"
@@ -135,7 +135,7 @@ export function SpeciesCollection({
                       className="curtain-alt absolute inset-0 h-full w-full object-cover"
                     />
                     <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-                      <span className="rounded-full bg-[#ff5400] border border-[#17120f] px-2.5 py-0.5 font-mono-meta text-[10px] font-bold text-[#fffaf6]">
+                      <span className="rounded-full bg-[#0e8c88] border border-[#17120f] px-2.5 py-0.5 font-mono-meta text-[10px] font-bold text-[#fffaf6]">
                         {fish.index}
                       </span>
                       <span className="rounded-full bg-[#f8eee8]/95 border border-[#17120f]/20 px-2.5 py-0.5 font-mono-meta text-[10px] font-semibold text-[#17120f]">
@@ -149,7 +149,7 @@ export function SpeciesCollection({
                   </button>
 
                   <div className="p-6 flex flex-1 flex-col">
-                    <h3 className="font-display text-[21px] font-extrabold tracking-[-0.025em] text-[#17120f] group-hover:text-[#ff5400] transition-colors">
+                    <h3 className="font-display text-[21px] font-extrabold tracking-[-0.025em] text-[#17120f] group-hover:text-[#0e8c88] transition-colors">
                       <button
                         type="button"
                         onClick={() => onSelectFish(fish)}
@@ -192,7 +192,7 @@ export function SpeciesCollection({
                         href={buildWhatsAppUrl(buildFishEnquiryMessage(fish.name))}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#ff5400] text-[#fffaf6] transition-colors hover:bg-[#17120f]"
+                        className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] text-[#fffaf6] transition-colors hover:bg-[#17120f]"
                         title={`Enquire about ${fish.name} on WhatsApp`}
                         aria-label={`Enquire about ${fish.name} on WhatsApp`}
                       >
@@ -212,7 +212,7 @@ export function SpeciesCollection({
           >
             {hoveredFish && (
               <div
-                className="pointer-events-none hidden lg:block absolute z-30 h-[200px] w-[270px] overflow-hidden rounded-[20px] border-2 border-[#17120f] shadow-[6px_6px_0_#ff5400] bg-[#17120f]"
+                className="pointer-events-none hidden lg:block absolute z-30 h-[200px] w-[270px] overflow-hidden rounded-[20px] border-2 border-[#17120f] shadow-[6px_6px_0_#0e8c88] bg-[#17120f]"
                 style={{
                   transform: `translate3d(${cursorPos.x + 28}px, ${cursorPos.y - 100}px, 0)`,
                 }}
@@ -232,18 +232,18 @@ export function SpeciesCollection({
                   <div
                     key={fish.id}
                     onMouseEnter={() => setHoveredFish(fish)}
-                    className="group flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between rounded-[20px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[3px_3px_0_#17120f] hover:shadow-[5px_5px_0_#ff5400] transition-all duration-200"
+                    className="group flex flex-col gap-4 p-5 sm:flex-row sm:items-center sm:justify-between rounded-[20px] bg-[#fffaf6] border-2 border-[#17120f] shadow-[3px_3px_0_#17120f] hover:shadow-[5px_5px_0_#0e8c88] transition-all duration-200"
                   >
                     <button
                       type="button"
                       onClick={() => onSelectFish(fish)}
                       className="flex items-baseline gap-5 text-left cursor-pointer flex-1"
                     >
-                      <span className="font-mono-meta text-[12px] font-bold text-[#ff5400]">
+                      <span className="font-mono-meta text-[12px] font-bold text-[#0e8c88]">
                         {fish.index}
                       </span>
                       <div>
-                        <h3 className="font-display text-2xl sm:text-[26px] font-extrabold tracking-[-0.03em] text-[#17120f] group-hover:text-[#ff5400] transition-colors">
+                        <h3 className="font-display text-2xl sm:text-[26px] font-extrabold tracking-[-0.03em] text-[#17120f] group-hover:text-[#0e8c88] transition-colors">
                           {fish.name}
                         </h3>
                         <p className="font-mono-meta text-[11px] text-[#7f6f65] mt-1">
@@ -260,7 +260,7 @@ export function SpeciesCollection({
                         className={`rounded-full px-4 py-2 text-[12px] font-bold transition-all cursor-pointer border-2 ${
                           inBag
                             ? "bg-[#17120f] border-[#17120f] text-[#f8eee8]"
-                            : "border-[#17120f] bg-[#f8eee8] text-[#17120f] hover:bg-[#ff5400] hover:text-[#fffaf6]"
+                            : "border-[#17120f] bg-[#f8eee8] text-[#17120f] hover:bg-[#0e8c88] hover:text-[#fffaf6]"
                         }`}
                       >
                         {inBag ? "In List ✓" : "+ Enquiry"}
@@ -268,7 +268,7 @@ export function SpeciesCollection({
                       <button
                         type="button"
                         onClick={() => onSelectFish(fish)}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#ff5400] text-[#fffaf6] hover:bg-[#17120f] transition-colors cursor-pointer"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#17120f] bg-[#0e8c88] text-[#fffaf6] hover:bg-[#17120f] transition-colors cursor-pointer"
                         aria-label={`View care sheet for ${fish.name}`}
                       >
                         <ArrowUpRight className="h-4 w-4" />

@@ -63,12 +63,12 @@ export function Preloader({ onComplete }: PreloaderProps) {
         </span>
         <div className="font-display text-4xl sm:text-6xl font-extrabold tracking-[-0.04em]">
           Midhula{" "}
-          <span className="font-serif-editorial italic font-normal text-[#ff5400]">
+          <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
             Farm Hut
           </span>
         </div>
         <div className="mt-4 h-[3px] w-48 sm:w-64 overflow-hidden bg-[#f8eee8]/15 rounded-full">
-          <div ref={barRef} className="h-full w-full origin-left bg-[#ff5400]" />
+          <div ref={barRef} className="h-full w-full origin-left bg-[#0e8c88]" />
         </div>
       </div>
     </div>
