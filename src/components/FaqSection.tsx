@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { BRAND_INFO } from "../data/farmData";
-import { DrawUnderline } from "./Doodles";
+import { Reveal, SplitReveal } from "../lib/anim";
 
 type FaqCategory = "All" | "Orders" | "Shipping" | "Fish Care";
 
@@ -49,129 +49,78 @@ const FAQ_ITEMS: FaqItem[] = [
 export function FaqSection() {
   const [category, setCategory] = useState<FaqCategory>("All");
   const [openQuestion, setOpenQuestion] = useState<string | null>(FAQ_ITEMS[0].q);
-
-  const visible =
-    category === "All"
-      ? FAQ_ITEMS
-      : FAQ_ITEMS.filter((item) => item.category === category);
+  const visible = category === "All" ? FAQ_ITEMS : FAQ_ITEMS.filter((i) => i.category === category);
 
   return (
-    <section
-      id="faq"
-      className="bg-[#f0e2d7] py-24 sm:py-32 text-[#17120f] border-t-2 border-[#17120f]/10"
-    >
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-14 items-start">
-          {/* Sticky Left Heading + Quick Help Card */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28">
-            <span className="inline-block rounded-full bg-[#fffaf6] border-2 border-[#17120f] px-4 py-1 font-mono-meta text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0e8c88] -rotate-1">
-              Got questions?
-            </span>
-            <h2 className="mt-4 font-display text-[clamp(2.3rem,5vw,4.1rem)] font-extrabold leading-[0.95] tracking-[-0.04em]">
-              Things you{" "}
-              <span className="relative inline-block">
-                <span className="font-serif-editorial italic font-normal text-[#0e8c88]">
-                  might ask
-                </span>
-                <DrawUnderline className="absolute -bottom-2 left-0 w-full h-4" />
-              </span>
-            </h2>
-            <p className="mt-5 max-w-[400px] text-[15px] leading-[1.6] text-[#4e423b]">
-              Filter by topic to jump straight to ordering, live fish courier
-              craft, or daily care tips.
+    <section id="faq" className="relative py-32 sm:py-44">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-16 px-5 sm:px-8 lg:grid-cols-12 lg:gap-20">
+        <div className="lg:sticky lg:top-32 lg:col-span-5 lg:self-start">
+          <Reveal>
+            <span className="font-mono-meta text-[11px] uppercase tracking-[0.25em] text-aqua">08 — FAQ</span>
+          </Reveal>
+          <SplitReveal
+            as="h2"
+            text="Questions, answered."
+            className="mt-5 font-display text-[clamp(2.4rem,5.6vw,5rem)] font-extrabold leading-[0.95] tracking-[-0.05em] text-foam"
+          />
+          <Reveal delay={0.1}>
+            <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-mist">
+              Can’t find it? Message the farm directly — usually within the hour.
             </p>
+            <a
+              href={BRAND_INFO.defaultWhatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-8 inline-flex items-center gap-2 rounded-full bg-aqua px-6 py-3.5 text-sm font-bold text-abyss shadow-aqua transition-transform hover:-translate-y-0.5"
+            >
+              Ask on WhatsApp <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </Reveal>
+        </div>
 
-            {/* Category Filter Pills */}
-            <div className="mt-7 flex flex-wrap gap-2">
-              {FAQ_CATEGORIES.map((cat) => {
-                const active = cat === category;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => {
-                      setCategory(cat);
-                      const first =
-                        cat === "All"
-                          ? FAQ_ITEMS[0]
-                          : FAQ_ITEMS.find((i) => i.category === cat);
-                      setOpenQuestion(first ? first.q : null);
-                    }}
-                    className={`rounded-full px-4 py-2 text-[12px] font-bold border-2 transition-all cursor-pointer ${
-                      active
-                        ? "bg-[#17120f] border-[#17120f] text-[#f8eee8] shadow-[3px_3px_0_#0e8c88]"
-                        : "bg-[#fffaf6] border-[#17120f]/20 text-[#17120f] hover:border-[#17120f]"
-                    }`}
-                  >
-                    {cat}
-                  </button>
-                );
-              })}
-            </div>
-
-            {/* Direct WhatsApp Helper Card */}
-            <div className="mt-8 rounded-[24px] border-2 border-[#17120f] bg-[#fffaf6] p-6 shadow-[5px_5px_0_#17120f]">
-              <div className="font-display text-[17px] font-extrabold">
-                Still curious about something?
-              </div>
-              <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#4e423b]">
-                Message us directly — we reply fast with real stock updates and
-                honest care advice.
-              </p>
-              <a
-                href={BRAND_INFO.defaultWhatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0e8c88] border-2 border-[#17120f] px-5 py-2.5 text-[12.5px] font-bold text-[#fffaf6] hover:bg-[#17120f] transition-colors"
+        <div className="lg:col-span-7">
+          <div className="mb-8 flex flex-wrap gap-2">
+            {FAQ_CATEGORIES.map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCategory(c)}
+                className={`rounded-full px-4 py-2 text-[13px] font-semibold transition-all cursor-pointer ${
+                  category === c
+                    ? "bg-foam text-abyss"
+                    : "border border-white/15 text-mist hover:border-aqua/50 hover:text-foam"
+                }`}
               >
-                Ask on WhatsApp
-                <ArrowUpRight className="h-3.5 w-3.5" />
-              </a>
-            </div>
+                {c}
+              </button>
+            ))}
           </div>
 
-          {/* Right Expandable Accordion List */}
-          <div className="lg:col-span-7 flex flex-col gap-3.5">
+          <div className="divide-y divide-white/10 border-y border-white/10">
             {visible.map((item) => {
-              const isOpen = openQuestion === item.q;
+              const open = openQuestion === item.q;
               return (
-                <div
-                  key={item.q}
-                  className={`rounded-[22px] border-2 border-[#17120f] transition-all duration-300 ${
-                    isOpen
-                      ? "bg-[#fffaf6] shadow-[5px_5px_0_#0e8c88]"
-                      : "bg-[#f8eee8] hover:bg-[#fffaf6] shadow-[3px_3px_0_#17120f]"
-                  }`}
-                >
+                <div key={item.q}>
                   <button
                     type="button"
-                    onClick={() => setOpenQuestion(isOpen ? null : item.q)}
-                    className="flex w-full items-center justify-between gap-4 px-6 py-5 sm:px-7 sm:py-6 text-left cursor-pointer"
-                    aria-expanded={isOpen}
+                    aria-expanded={open}
+                    onClick={() => setOpenQuestion(open ? null : item.q)}
+                    className="flex w-full items-center justify-between gap-6 py-6 text-left cursor-pointer group"
                   >
-                    <div className="pr-2">
-                      <span className="font-mono-meta text-[10px] font-bold uppercase tracking-[0.14em] text-[#0e8c88]">
-                        {item.category}
-                      </span>
-                      <div className="mt-1 font-display text-[17px] sm:text-[20px] font-bold tracking-[-0.02em] text-[#17120f]">
-                        {item.q}
-                      </div>
-                    </div>
+                    <span className={`font-display text-lg font-bold tracking-[-0.02em] transition-colors sm:text-xl ${open ? "text-aqua" : "text-foam group-hover:text-aqua"}`}>
+                      {item.q}
+                    </span>
                     <span
-                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-[#17120f] transition-all duration-300 ${
-                        isOpen
-                          ? "bg-[#0e8c88] text-[#fffaf6] rotate-45"
-                          : "bg-[#fffaf6] text-[#17120f]"
+                      className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
+                        open ? "rotate-45 border-aqua bg-aqua text-abyss" : "border-white/20 text-foam"
                       }`}
                     >
                       <Plus className="h-4 w-4" />
                     </span>
                   </button>
-                  <div className="faq-body" data-open={isOpen}>
+                  <div className="faq-body" data-open={open}>
                     <div>
-                      <p className="px-6 pb-6 sm:px-7 text-[15px] leading-[1.65] text-[#4e423b] max-w-[760px]">
-                        {item.a}
-                      </p>
+                      <p className="pb-7 pr-12 text-[15px] leading-relaxed text-mist">{item.a}</p>
                     </div>
                   </div>
                 </div>
